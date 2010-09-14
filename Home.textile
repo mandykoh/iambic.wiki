@@ -1,1 +1,27 @@
-Welcome to the iambic wiki!
+h1. Welcome to Iambic!
+
+h2. What is it?
+
+Iambic is a general purpose parser library for building parsers. In much the same way that regular expressions can segment a string of text into fixed pieces, a parser sections a string of text into a tree structure.
+
+Iambic can be classified as a "Parsing Expression Grammar":http://pdos.csail.mit.edu/~baford/packrat/popl04/ library, and the parsers it builds can be classified as "recursive descent":http://en.wikipedia.org/wiki/Recursive_descent_parser parsers of the  "Packrat parser":http://pdos.csail.mit.edu/~baford/packrat/thesis/ family. It is both a "parser combinator":http://en.wikipedia.org/wiki/Parser_combinator library as well as a "parser generator":http://en.wikipedia.org/wiki/Compiler-compiler that uses grammars (PEGs, to be exact).
+
+Iambic is nimble, flexible, extensible, and light. One of the goals of Iambic is to fill the gap when something more powerful than regular expressions is required but the available parser generators are too unwieldy (which usually results in hacking together some regular expressions and string manipulation).
+
+
+h2. Why not just use regexes?
+
+Regexes are wonderful tools for messy problems, but they only work with flat structures - they can't do things like ensure that nested pairs of braces have matching opening and closing braces, or extract patterns that can occur a variable number of times into separate strings.
+
+For example, if you have a string that is made up of a variable number of comma-separated date values, like this:
+
+bc. 2010-05-12, 1998-07-19, 2005-11-23, 2000-01-01
+
+and you want to be able to pull out each date easily, then you need something better than regexes.
+
+What's worse, often these sorts of problems seem too small and simple to warrant using a "real" parser, meaning that programmers end up rolling their own fragile and error prone solutions together.
+
+
+h2. How do I use this?
+
+Iambic is a parser combinator library, meaning that you can construct parsers programmatically by instantiating the classes that represent the basic grammar elements, but the preferred way to use it is by using the [[grammar specification language|Grammar Specification]].
