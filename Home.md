@@ -74,7 +74,7 @@ How do we know there are exactly six child tokens? Because our grammar rule for 
 
 Given a token, to find the string representing the text that was matched by the token (including its children), we can do this:
 
-    string matched = year.MatchedText(text);    // Returns "2010
+    string matched = year.MatchedText(text);    // Returns "2010"
 
 Why do we need to pass the original text string into `MatchedText()`? Because Iambic is a non-copying parser - for efficiency, it only keeps pointers into the original string as it parses rather than continually creating substrings and copying strings.
 
