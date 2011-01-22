@@ -75,9 +75,23 @@ To dig into the nested structure of the token and retrieve its children, you can
 
 Because our grammar rule for "Date" specified so. However, it isn't always as easy to tell, so the Token object also provides other methods to examine what was matched.
 
-Given a token, to find the string representing the text that was matched by the token (including its children), we can do this:
+For example, given a token, to find the string representing the text that was matched by the token (including its children), we can do this:
 
     string matched = year.MatchedText(text);    // Returns "2010"
+
+The number of children possessed by the token is given by this:
+
+    token.ChildCount
+
+The starting and ending offsets in the original text matched by the token are given by:
+
+    token.Offset      // Starting offset of match
+    token.EndOffset   // Ending offset of match
+
+And we can test whether the token was the result of matching a named grammar construct:
+
+    year.Matched("Year")          // Returns true
+    year.GrammarConstruct.Name    // Returns "Year"
 
 
 ### Why do we need to pass the original text string into `MatchedText()`?
