@@ -1,5 +1,11 @@
 h1. Welcome to Iambic!
 
+h2. Quick links
+
+* [[Grammar Specification]]
+* [[Token Processing]]
+
+
 h2. What is it?
 
 p. Iambic is a general purpose parser library for building parsers/compilers. In much the same way that regular expressions can segment a string of text into fixed pieces, a parser sections a string of text into a tree structure.
