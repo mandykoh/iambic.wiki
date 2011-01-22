@@ -48,7 +48,7 @@ For example, to create a basic parser for dates which strictly parses dates in t
 
     var parser = ParserCompiler.Compile<object>(grammar);
 
-The [ParserCompiler](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/ParserCompiler.cs) will (rather circularly) use itself to parse your grammar and produce a new [Parser](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Parser.cs). Then, running the parser on some suitable input text will return a [Token](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Token.cs) which represents the root of the parse tree (in this case, a "Date" as specified in our grammar above):
+For now, don't worry about the `<object>` type parameter; we'll get to that later. The short story here is that the [ParserCompiler](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/ParserCompiler.cs) will (rather circularly) use itself to parse your grammar and produce a new [Parser](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Parser.cs). Then, running the parser on some suitable input text will return a [Token](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Token.cs) which represents the root of the parse tree (in this case, a "Date" as specified in our grammar above):
 
     var text = "2010-01-01";
     Token token = parser.ParseRaw(text);
