@@ -70,6 +70,6 @@ To dig into the nested structure of the token and retrieve its children, you can
     var day = token.ChildToken(4);      // Token matching the day "01"
     var end = token.ChildToken(5);      // Token matching the end of string, which is nothing ""
 
-How do we know there are exactly six child tokens? Because our grammar rule for "Date" specified so. It isn't always so easy to tell, so the Token object also provides other ways to examine what was matched.
+How do we know there are exactly six child tokens? Because our grammar rule for "Date" specified so. However, it isn't always as easy to tell, so the Token object also provides other methods to examine what was matched.
 
 Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). Details about this can be found in [[Token Processing]].
