@@ -73,7 +73,7 @@ To dig into the nested structure of the token and retrieve its children, you can
 
 ### How do we know there are exactly six child tokens?
 
-Because our grammar rule for "Date" specified so. However, it isn't always as easy to tell, so the Token object also provides other methods to examine what was matched.
+Because our grammar rule for "Date" specified so. However, it isn't always this easy to tell, so the Token object also provides other methods to examine what was matched.
 
 For example, given a token, to find the string representing the text that was matched by the token (including its children), we can do this:
 
