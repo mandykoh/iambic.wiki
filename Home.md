@@ -73,7 +73,7 @@ To dig into the nested structure of the token and retrieve its children, you can
     var end = token.ChildToken(5);      // Token matching the end of string, which is nothing ""
 
 
-### How do we know there are exactly six child tokens?
+### How did we know there are exactly six child tokens?
 
 Because our grammar rule for "Date" specified so. However, it isn't always this easy to tell, so the Token object also provides other methods to examine what was matched.
 
