@@ -1,6 +1,6 @@
 h2. Basics
 
-Iambic grammars are simply strings written in a built-in grammar specification syntax, which roughly follows the "Parsing Expression Grammar":http://pdos.csail.mit.edu/~baford/packrat/popl04/ formalism.
+Iambic grammars are simply strings written in a built-in grammar specification syntax, which is based on the "Parsing Expression Grammar":http://pdos.csail.mit.edu/~baford/packrat/popl04/ formalism.
 
 
 h2. Syntax Rules
