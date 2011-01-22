@@ -35,4 +35,4 @@ What's worse, often these sorts of problems seem too small and simple to warrant
 
 ## How do I use this?
 
-Take a look at [[A Simple Example]] for how Iambic works in practice.
+Take a look at [[a simple example|A Simple Example]] for how Iambic works in practice.
