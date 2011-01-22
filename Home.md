@@ -4,7 +4,7 @@
 
 * [[Grammar Specification]]
 * [[Token Processing]]
-
+<br/><br/>
 
 ## What is this?
 
@@ -16,6 +16,7 @@ Iambic is nimble, flexible, extensible, and light. One of the goals of Iambic is
 
 Another one of Iambic's goals is to be powerful enough to build tools like syntax highlighting editors, so it also supports automatic error recovery and the metadata for highlighting code syntax errors and reporting compile problems.
 
+<br/><br/>
 
 ## Why not just use regexes?
 
@@ -29,6 +30,7 @@ and you want to be able to pull out each date easily, then you need something be
 
 What's worse, often these sorts of problems seem too small and simple to warrant using a "real" parser, meaning that programmers end up rolling their own fragile and error prone solutions together.
 
+<br/><br/>
 
 ## How do I use this?
 
