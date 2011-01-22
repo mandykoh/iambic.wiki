@@ -54,14 +54,13 @@ pre. <Date><Year>2010</Year>-<Month>01</Month>-<Day>01</Day><EndOfString/></Date
 
 p. To dig into the nested structure of the token and retrieve its children, you can use the <code>ChildToken()</code> method:
 
-pre. var year = token.ChildToken(0);    // Token matching "2010"
+pre. var year = token.ChildToken(0);     // Token matching "2010"
 var dash1 = token.ChildToken(1);    // Token matching the first "-"
 var month = token.ChildToken(2);    // Token matching the month "01"
 var dash2 = token.ChildToken(3);    // Token matching the second "-"
-var day = token.ChildToken(4);    // Token matching the day "01"
+var day = token.ChildToken(4);      // Token matching the day "01"
+var end = token.ChildToken(5);      // Token matching the end of string, which is nothing ""
 
-p. How do we know there are exactly five child tokens? Because our grammar rule for "Date" specified so. It isn't always so easy to tell, so the Token object also provides other ways to examine what was matched.
+p. How do we know there are exactly six child tokens? Because our grammar rule for "Date" specified so. It isn't always so easy to tell, so the Token object also provides other ways to examine what was matched.
 
-p. Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object).
-
-p. Details about this can be found in [[Token Processing]].
+p. Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). Details about this can be found in [[Token Processing]].
