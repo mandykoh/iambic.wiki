@@ -8,9 +8,7 @@
 
 ## What is this?
 
-Iambic is a general purpose parser library for building parsers/compilers. In much the same way that regular expressions can segment a string of text into fixed pieces, a parser sections a string of text into pieces that may each have their own pieces, and so on (ie. a tree).
-
-Use Iambic for adding expression support to your apps, building compilers for your own programming languages, code editors with syntax highlighting and error markup, or simply for parsing structured data formats.
+Iambic is a general purpose parser library for building parsers/compilers. Use Iambic for adding expression support to your apps, building compilers for your own programming languages, code editors with syntax highlighting and error markup, or simply for parsing structured data formats.
 
 Iambic can be classified as a [Parsing Expression Grammar](http://pdos.csail.mit.edu/~baford/packrat/popl04/) library, and the parsers it builds can be classified as [recursive descent](http://en.wikipedia.org/wiki/Recursive_descent_parser) parsers of the [Packrat parser](http://pdos.csail.mit.edu/~baford/packrat/thesis/) family, which offer guaranteed O(n) parsing performance and O(n) memory usage. It is both a [parser combinator](http://en.wikipedia.org/wiki/Parser_combinator) library as well as a [parser generator](http://en.wikipedia.org/wiki/Compiler-compiler) that uses grammars (PEGs, to be exact).
 
