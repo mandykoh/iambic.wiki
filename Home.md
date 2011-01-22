@@ -76,6 +76,6 @@ Given a token, to find the string representing the text that was matched by the 
 
     string matched = year.MatchedText(text);    // Returns "2010"
 
-Why do we need to pass the original text string into `MatchedText()`? Because Iambic is a non-copying parser - for efficiency, it only keeps pointers into the original string as it parses rather than continually creating substrings and copying strings.
+Why do we need to pass the original text string into `MatchedText()`? Because Iambic is a non-copying parser - for efficiency, it only keeps pointers into the original string as it parses rather than continually creating and copying substrings around.
 
 Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). Details about this can be found in [[Token Processing]].
