@@ -106,4 +106,4 @@ Of course, tokens by themselves aren't much use, so Iambic also provides ways to
 
 ### Is the grammar a CFG?
 
-No, it's a PEG - a [Parsing Expression Grammar](http://pdos.csail.mit.edu/~baford/packrat/popl04/). PEGs are more expressive than CFGs (ie. they can represent more types of grammars), don't need to be strictly context-free, are always non-ambiguous, and let us do neat things with infinite look-ahead.
+No, it's a PEG - a [Parsing Expression Grammar](http://pdos.csail.mit.edu/~baford/packrat/popl04/). PEGs are more expressive than CFGs (ie. they can represent more types of grammars), don't need to be strictly context-free, are always non-ambiguous, and let us do neat things with infinite look-ahead. PEGs also tend to be a little easier for programmers to intuitively understand.
