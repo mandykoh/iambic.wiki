@@ -1,6 +1,6 @@
 Iambic is a parser combinator library, meaning that you can construct parsers programmatically by instantiating the classes that represent the basic grammar elements. However, the preferred way to use it is by using the [[grammar specification language|Grammar Specification]] to compile a parser.
 
-For example, to create a basic parser for dates which strictly parses a single date in the YYYY-MM-DD form and rejects anything else, you could do this:
+For example, to create a basic parser which strictly parses a single date in the YYYY-MM-DD form and rejects anything else, you could do this:
 
     var grammar = @"
         Date := Year '-' Month '-' Day EndOfString
