@@ -98,4 +98,7 @@ And we can test whether the token was the result of matching a named grammar con
 
 Because Iambic is a non-copying parser - for efficiency, it only keeps pointers into the original string as it parses rather than continually creating and copying substrings around.
 
+
+### Couldn't we return an actual object representing what we parsed instead of tokens and strings?
+
 Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). Details about this can be found in [[Token Processing]].
