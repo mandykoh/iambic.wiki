@@ -81,4 +81,4 @@ CustomMatcher := (/\{\w+\}/ Ignorable?)
  BlockComment := ('/*' (!'*/' /./)* '*/')
     EndOfLine := (/\r?\n/ || EndOfInput)
 
-(In fact, Iambic uses a parser which exactly matches this parser for generating parsers from grammars.)
+(In fact, Iambic uses a parser which exactly matches this for generating parsers from grammars.)
