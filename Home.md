@@ -26,7 +26,7 @@ For example, if you have a string that is made up of a variable number of comma-
 
     2010-05-12, 1998-07-19, 2005-11-23, 2000-01-01
 
-and you want to be able to pull out each date easily, then you need something better than regexes.
+and you want to be able to pull out each date easily, then you need something better than a regex alone.
 
 What's worse, often these sorts of problems seem too small and simple to warrant using a "real" parser, meaning that programmers end up rolling their own fragile and error prone solutions together.
 
