@@ -50,7 +50,7 @@ pre. Expression := Sum
 
 h2. Formal Grammar
 
-Iambic's grammar specification syntax is self-describing, and looks like this:
+Iambic's grammar specification syntax is self-describing (ie. it parses itself), and looks like this:
 
 pre.       Grammar := (Ignorable? Definition+ EndOfInput)
    Definition := (Identifier ASSIGN Expression)
