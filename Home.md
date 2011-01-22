@@ -102,3 +102,8 @@ Because Iambic is a non-copying parser - for efficiency, it only keeps pointers 
 ### Can't we get an object representing what we parsed instead of tokens and strings?
 
 Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). Details about this can be found in [[Token Processing]].
+
+
+### Is the grammar a CFG?
+
+No, it's a PEG - a [Parsing Expression Grammar](http://pdos.csail.mit.edu/~baford/packrat/popl04/). PEGs are more expressive than CFGs (ie. they can represent more types of grammars), don't need to be strictly context-free, are always non-ambiguous, and let us do neat things with infinite look-ahead.
