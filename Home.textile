@@ -6,7 +6,7 @@ h2. Quick links
 * [[Token Processing]]
 
 
-h2. What is it?
+h2. What is this?
 
 p. Iambic is a general purpose parser library for building parsers/compilers. In much the same way that regular expressions can segment a string of text into fixed pieces, a parser sections a string of text into a tree structure.
 
