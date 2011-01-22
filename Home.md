@@ -34,7 +34,7 @@ What's worse, often these sorts of problems seem too small and simple to warrant
 
 ## How do I use this?
 
-Iambic is a parser combinator library, meaning that you can construct parsers programmatically by instantiating the classes that represent the basic grammar elements, but the preferred way to use it is by using the [[grammar specification language|Grammar Specification]].
+Iambic is a parser combinator library, meaning that you can construct parsers programmatically by instantiating the classes that represent the basic grammar elements. However, the preferred way to use it is by using the [[grammar specification language|Grammar Specification]] to compile a parser.
 
 For example, to create a basic parser for dates which strictly parses dates in the YYYY-MM-DD form and rejects anything else, you could do this:
 
