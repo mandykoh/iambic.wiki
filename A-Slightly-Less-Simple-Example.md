@@ -66,7 +66,7 @@ Similarly, when we get to converting "Fruits", we know that each "Fruit" child h
         return fruits;
     }
 
-This method iterates through all children of the token except the last two; we know from the grammar that the last two children of a "Fruits" token will always be "IgnorableSpace" and "EndOfInput", so they can be safely ignored. The rest of the children are `Fruit` objects (because of the conversion described above), so we add them to a list, then return the whole lot.
+This method creates a `List<Fruit>` and adds all children of the token which are `Fruit`; we know from the grammar that the last two children of a "Fruits" token will always be "IgnorableSpace" and "EndOfInput", so they will be safely ignored. The rest of the children are `Fruit` objects (because of the conversion described above), so they'll get added to the list, and then returned.
 
 Why did we choose `List<Fruit>` as the return type for `MakeFruitList`? We could theoretically have used `IEnumerable<Fruit>` or `Fruit[]` or some other collection type instead. The reason is that when we compiled our parser, we specified:
 
