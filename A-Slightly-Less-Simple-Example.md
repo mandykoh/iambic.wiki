@@ -34,6 +34,7 @@ Notice that we use the type parameter `<List<Fruit>>` when compiling the parser.
 However, at this point, our parser doesn't know of any *token conversions* - that is, it only knows how to parse text and produce `Tokens`, but not how to produce `Fruit`. We need to tell it how to *replace* those tokens with actual data.
 
 
+<br/>
 ### Converting tokens to other objects
 
 We do this by setting up token conversions:
@@ -75,6 +76,7 @@ Why did we choose `List<Fruit>` as the return type for `MakeFruitList`? We could
 which gave us a `Parser<List<Fruit>>`, so whatever conversion we define for the root grammar rule "Fruits" must also return a `List<Fruit>`.
 
 
+<br/>
 ### Simplifying things
 
 If we'd wanted, we could have simplified things further by compiling the parser with a type of `IEnumerable<Fruit>` instead of `List<Fruit>`. Our `MakeFruitList` could then become:
@@ -91,6 +93,7 @@ or even more concisely, by getting rid of `MakeFruitList` altogether and simply 
 However for explanation's sake, we'll stick with creating a `List<Fruit>` for now.
 
 
+<br/>
 ### Conclusion
 
 The full code listing looks like this:
