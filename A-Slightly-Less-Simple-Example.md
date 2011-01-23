@@ -68,21 +68,23 @@ Similarly, when we get to converting "Fruits", we know that each "Fruit" child h
 
 This method creates a `List<Fruit>` and adds all children of the token which are `Fruit`; we know from the grammar that the last two children of a "Fruits" token will always be "IgnorableSpace" and "EndOfInput", so they will be safely ignored. The rest of the children are `Fruit` objects (because of the conversion described above), so they'll get added to the list, and then returned.
 
-
-### Simplifying things
-
 Why did we choose `List<Fruit>` as the return type for `MakeFruitList`? We could theoretically have used `IEnumerable<Fruit>` or `Fruit[]` or some other collection type instead. The reason is that when we compiled our parser, we specified:
 
     var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
 
-which gave us a `Parser<List<Fruit>>`, so whatever conversion we define for the root grammar rule "Fruits" must also return a `List<Fruit>`. If we'd wanted, we could have simplified things further by compiling the parser with a type of `IEnumerable<Fruit>` instead of `List<Fruit>`, because our `MakeFruitList` could then become:
+which gave us a `Parser<List<Fruit>>`, so whatever conversion we define for the root grammar rule "Fruits" must also return a `List<Fruit>`.
 
-    static List<Fruit> MakeFruitList(Token token)
+
+### Simplifying things
+
+If we'd wanted, we could have simplified things further by compiling the parser with a type of `IEnumerable<Fruit>` instead of `List<Fruit>`. Our `MakeFruitList` could then become:
+
+    static IEnumerable<Fruit> MakeFruitList(Token token)
     {
         return token.Children.OfType<Fruit>();
     }
 
-or even more simply, by getting rid of `MakeFruitList` altogether and simply registering the conversion with:
+or even more concisely, by getting rid of `MakeFruitList` altogether and simply registering the conversion with:
 
     Replacing("Fruits", with: token => token.Children.OfType<Fruit>());
 
@@ -95,6 +97,7 @@ The full code listing looks like this:
 
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using Naucera.Iambic;
     
     
