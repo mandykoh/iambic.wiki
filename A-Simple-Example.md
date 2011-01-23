@@ -75,7 +75,7 @@ We could modify the grammar given above like so:
         EndOfString := /$/
     ";
 
-This says, "a DateList is an optional Date which may be followed by any number of commas-and-Dates, or nothing".
+This says, "a DateList is an optional Date which may be followed by any number of commas-and-Dates, or nothing". The star `*` denotes zero-or-more of something, and the question mark `?` denotes that something is optional.
 
 In this case, the Token returned by `ParseRaw()` would represent a match for the "DateList" grammar rule, and would have a child for each "Date" and each comma, plus the "EndOfString". One way to find each "Date" child token is like this:
 
