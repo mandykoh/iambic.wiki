@@ -19,6 +19,8 @@ Iambic is nimble, flexible, extensible, and light. One of the goals of Iambic is
 
 Another one of Iambic's goals is to be powerful enough to build tools like IDE-style code editors, so it also supports automatic error recovery and the metadata for highlighting syntax errors and reporting compile problems.
 
+Iambic is also pretty good at composing grammars together (embedding one language inside another).
+
 <br/><br/>
 
 ## Why not just use regexes?
