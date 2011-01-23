@@ -68,6 +68,9 @@ Similarly, when we get to converting "Fruits", we know that each "Fruit" child h
 
 This method creates a `List<Fruit>` and adds all children of the token which are `Fruit`; we know from the grammar that the last two children of a "Fruits" token will always be "IgnorableSpace" and "EndOfInput", so they will be safely ignored. The rest of the children are `Fruit` objects (because of the conversion described above), so they'll get added to the list, and then returned.
 
+
+### Simplifying things
+
 Why did we choose `List<Fruit>` as the return type for `MakeFruitList`? We could theoretically have used `IEnumerable<Fruit>` or `Fruit[]` or some other collection type instead. The reason is that when we compiled our parser, we specified:
 
     var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
@@ -83,7 +86,7 @@ or even more simply, by getting rid of `MakeFruitList` altogether and simply reg
 
     Replacing("Fruits", with: token => token.Children.OfType<Fruit>());
 
-However for explanation's sake, we've gone with creating a `List<Fruit>`.
+However for explanation's sake, we'll stick with creating a `List<Fruit>` for now.
 
 
 ### Conclusion
