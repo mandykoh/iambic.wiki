@@ -2,6 +2,7 @@
 
 ## Quick links
 
+* [Downloads and API Documentation](http://github.com/naucera/iambic/archives/master)
 * [[Grammar Specification]]
 * [[Token Processing]]
 * [[A Simple Example]]
