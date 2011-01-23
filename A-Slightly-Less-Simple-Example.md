@@ -62,10 +62,7 @@ Similarly, when we get to converting "Fruits", we know that each "Fruit" child h
     static List<Fruit> MakeFruitList(Token token)
     {
         var fruits = new List<Fruit>();
-
-        for (var i = 0; i < token.ChildCount - 2; ++i)
-            fruits.Add((Fruit)token[i]);
-
+        fruits.AddRange(token.Children.OfType<Fruit>());
         return fruits;
     }
 
@@ -75,7 +72,18 @@ Why did we choose `List<Fruit>` as the return type for `MakeFruitList`? We could
 
     var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
 
-which gave us a `Parser<List<Fruit>>`, so whatever conversion we define for the root grammar rule "Fruits" must also return a `List<Fruit>`.
+which gave us a `Parser<List<Fruit>>`, so whatever conversion we define for the root grammar rule "Fruits" must also return a `List<Fruit>`. If we'd wanted, we could have simplified things further by compiling the parser with a type of `IEnumerable<Fruit>` instead of `List<Fruit>`, because our `MakeFruitList` could then become:
+
+    static List<Fruit> MakeFruitList(Token token)
+    {
+        return token.Children.OfType<Fruit>();
+    }
+
+or even more simply, by getting rid of `MakeFruitList` altogether and simply registering the conversion with:
+
+    Replacing("Fruits", with: token => token.Children.OfType<Fruit>());
+
+However for explanation's sake, we've gone with creating a `List<Fruit>`.
 
 
 ### Conclusion
