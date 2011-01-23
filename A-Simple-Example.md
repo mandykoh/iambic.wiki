@@ -62,7 +62,7 @@ And we can test whether the token was the result of matching a named grammar con
 
 Suppose we have a comma-separated, variable length list of dates, such as this:
 
-    2010-05-12, 1998-07-19, 2005-11-23, 2000-01-01
+    2010-05-12,1998-07-19,2005-11-23,2000-01-01
 
 We could modify the grammar given above like so:
 
