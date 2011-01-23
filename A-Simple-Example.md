@@ -96,7 +96,7 @@ Because Iambic is a non-copying parser - for efficiency, it only keeps pointers 
 
 ### Can't we get an object representing what we parsed instead of tokens and strings?
 
-Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). More details about this can be found in [[Token Processing]], and there's also [[another example|A Slightly Less Simple Example]] which illustrates doing this.
+Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). There's [[another example|A Slightly Less Simple Example]] which illustrates doing this, and more details about this can be found in [[Token Processing]].
 
 
 ### Is the grammar a CFG?
