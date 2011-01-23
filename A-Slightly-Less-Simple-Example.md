@@ -122,10 +122,7 @@ The full code listing looks like this:
         static List<Fruit> MakeFruitList(Token token)
         {
             var fruits = new List<Fruit>();
-    
-            for (var i = 0; i < token.ChildCount - 2; ++i)
-                fruits.Add((Fruit)token[i]);
-    
+            fruits.AddRange(token.Children.OfType<Fruit>());
             return fruits;
         }
     
