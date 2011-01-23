@@ -58,6 +58,37 @@ And we can test whether the token was the result of matching a named grammar con
     year.GrammarConstruct.Name    // Returns "Year"
 
 
+### What if we want to parse a list of dates instead?
+
+Suppose we have a comma-separated, variable length list of dates, such as this:
+
+    2010-05-12, 1998-07-19, 2005-11-23, 2000-01-01
+
+We could modify the grammar given above like so:
+
+    var grammar = @"
+        DateList := (Date (',' Date)*)? EndOfString   // <-- New grammar rule
+        Date := Year '-' Month '-' Day
+        Year := /\d{4}/
+        Month := /\d{2}/
+        Day := /\d{2}/
+        EndOfString := /$/
+    ";
+
+This says, "a DateList is an optional Date which may be followed by any number of commas-and-Dates, or nothing".
+
+In this case, the Token returned by `ParseRaw()` would have a child for each "Date" and each comma, plus the "EndOfString". One way to find each "Date" child token is like this:
+
+    foreach (var child in token.ChildTokens) {
+        if (child.Matched("Date"))
+            // child is a Token matched by the "Date" rule
+    }
+
+Or alternatively using `System.Linq`:
+
+    token.ChildTokens.Where(c => c.Matched("Date"))    // Returns the Tokens matched by the "Date" rule
+
+
 ### Why do we need to pass the original text string into `MatchedText()`?
 
 Because Iambic is a non-copying parser - for efficiency, it only keeps pointers into the original string as it parses rather than continually creating and copying substrings around.
