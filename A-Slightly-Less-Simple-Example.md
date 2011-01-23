@@ -158,7 +158,7 @@ and the output will be:
     Lemon yellow
     Grape purple
 
-It may look like a lot of code just to parse a list of fruit, but as your parsing needs become more advanced, the amount of parser code relative to other code will grow much smaller. And there's really only three things at play here:
+It may look like a lot of code just to parse a list of fruit, but keep in mind that there are many simplifications that could be made (as with `MakeFruitList` described above). And moreso, as your parsing needs become more advanced, the amount of parser code relative to other code will grow much smaller. And there's really only three things at play here:
 
 1. A grammar with some named constructs (eg. "Fruit")
 
