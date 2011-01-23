@@ -135,14 +135,14 @@ The full code listing looks like this:
                   Grape: purple";
 
             var grammar = @"
-                Fruits := Fruit* IgnorableSpace EndOfString
+                Fruits := Fruit* IgnorableSpace EndOfInput
                 Fruit := Name Separator Color
                 Name := IgnorableSpace Word
                 Color := IgnorableSpace Word
                 Separator := IgnorableSpace ':'
                 Word := /[a-zA-Z]+/
                 IgnorableSpace := /\s*/
-                EndOfString := /$/
+                EndOfInput := /$/
             ";
 
             var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
