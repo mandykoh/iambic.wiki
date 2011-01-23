@@ -77,7 +77,7 @@ We could modify the grammar given above like so:
 
 This says, "a DateList is an optional Date which may be followed by any number of commas-and-Dates, or nothing".
 
-In this case, the Token returned by `ParseRaw()` would have a child for each "Date" and each comma, plus the "EndOfString". One way to find each "Date" child token is like this:
+In this case, the Token returned by `ParseRaw()` would represent a match for the "DateList" grammar rule, and would have a child for each "Date" and each comma, plus the "EndOfString". One way to find each "Date" child token is like this:
 
     foreach (var child in token.ChildTokens) {
         if (child.Matched("Date"))
