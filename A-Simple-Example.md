@@ -25,21 +25,21 @@ which will output something like the following:
 
     <Date><Year>2010</Year>-<Month>01</Month>-<Day>01</Day><EndOfString/></Date>
 
-To dig into the nested structure of the token and retrieve its children, you can use the <code>ChildToken()</code> method:
+To dig into the nested structure of the token and retrieve its children, you can use the `[]` indexing operator:
 
-    var year = token.ChildToken(0);     // Token matching "2010"
-    var dash1 = token.ChildToken(1);    // Token matching the first "-"
-    var month = token.ChildToken(2);    // Token matching the month "01"
-    var dash2 = token.ChildToken(3);    // Token matching the second "-"
-    var day = token.ChildToken(4);      // Token matching the day "01"
-    var end = token.ChildToken(5);      // Token matching the end of string, which is nothing ""
+    var year = token[0];     // Token matching "2010"
+    var dash1 = token[1];    // Token matching the first "-"
+    var month = token[2];    // Token matching the month "01"
+    var dash2 = token[3];    // Token matching the second "-"
+    var day = token[4];      // Token matching the day "01"
+    var end = token[5];      // Token matching the end of string, which is nothing ""
 
 
 ### How did we know there are exactly six child tokens?
 
 Because our grammar rule for "Date" specified so. However, it isn't always this easy to tell, so the Token object also provides other methods to examine what was matched.
 
-For example, given a token, to find the string representing the text that was matched by the token (including its children), we can do this:
+For example, given one of the above tokens, to find the string representing the text that was matched by the token, we can do this:
 
     string matched = year.MatchedText(text);    // Returns "2010"
 
@@ -79,14 +79,14 @@ This says, "a DateList is an optional Date which may be followed by any number o
 
 In this case, the Token returned by `ParseRaw()` would represent a match for the "DateList" grammar rule, and would have a child for each "Date" and each comma, plus the "EndOfString". One way to find each "Date" child token is like this:
 
-    foreach (var child in token.ChildTokens) {
+    foreach (var child in token.Children) {
         if (child.Matched("Date"))
             // child is a Token matched by the "Date" rule
     }
 
 Or alternatively using `System.Linq`:
 
-    token.ChildTokens.Where(c => c.Matched("Date"))    // Returns the Tokens matched by the "Date" rule
+    token.Children.Where(c => c.Matched("Date"))    // Returns the Tokens matched by the "Date" rule
 
 
 ### Why do we need to pass the original text string into `MatchedText()`?
