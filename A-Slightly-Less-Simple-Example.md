@@ -42,7 +42,7 @@ We do this by setting up token conversions:
     var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
         .Annotating("Name", with: GetNameOrColor)
         .Annotating("Color", with: GetNameOrColor)
-        .Annotating("Fruit", with: token => new Fruit { Name = (string)token[0].Value, Color = (string)token[2].Value })
+        .Annotating("Fruit", with: token => new Fruit { Name = token[0].Value as string, Color = token[2].Value as string })
         .Annotating("Fruits", with: MakeFruitList);
 
 The calls to `Annotating()` indicate that tokens produced by each of the named rules should be annotated with the value given by the specified annotation. Once an annotation is applied, its value can be found on the annotated token by accessing the `token.Value` property. Child tokens are always annotated before their parents.
@@ -51,7 +51,7 @@ For "Name" and "Color", we're asking the parser to call a `GetNameOrColor` metho
 
 However, for "Fruit", we've directly specified an annotation using a lambda expression. Note that it defines a delegate which accepts a token and a parsing context, then returns a new `Fruit` object. The new `Fruit` is constructed by setting its name to the first child's value, and the color to the third child's value. From the grammar, we know that a "Fruit" is made up of a "Name" followed by a "Separator" followed by a "Color", so we're taking the "Name" (first child) and the "Color" (third child) values.
 
-We've used a cast to `string` on each of the `Value` properties; how do we know that they are `string`s? The answer is in how we define `GetNameOrColor`:
+We've used an `as string` expression on each of the `Value` properties; how do we know that they are `string`s? The answer is in how we define `GetNameOrColor`:
 
     static string GetNameOrColor(Token token, ParseContext context)
     {
@@ -150,7 +150,7 @@ The full code listing looks like this:
             var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
                 .Annotating("Name", with: GetNameOrColor)
                 .Annotating("Color", with: GetNameOrColor)
-                .Annotating("Fruit", with: token => new Fruit { Name = (string)token[0].Value, Color = (string)token[2].Value })
+                .Annotating("Fruit", with: token => new Fruit { Name = token[0].Value as string, Color = token[2].Value as string })
                 .Annotating("Fruits", with: MakeFruitList);
     
             List<Fruit> fruits = parser.Parse(text);
