@@ -2,11 +2,20 @@
 
 ## Quick links
 
+** Reference **
+
 * [Downloads and API Documentation](http://github.com/naucera/iambic/archives/master)
 * [[Grammar Specification]]
 * [[Token Processing]]
+* [[Error Handling]]
+* [[Custom Matchers]]
+
+
+** Guides **
+
 * [[A Simple Example]]
 * [[A Slightly Less Simple Example]]
+* [[A Calculator Tutorial]]
 <br/><br/>
 
 ## What is this?
