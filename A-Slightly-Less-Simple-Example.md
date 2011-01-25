@@ -107,7 +107,7 @@ Now when we call `Parse()`, we directly get the `Fruit[]` instead of the `Token`
 <br/>
 ### Simplifying further
 
-Our `MakeFruitArray` method is pretty simple; we could make things more concise by inlining it using a lambda expression. The tagging setup then simply becomes:
+Our `MakeFruitArray` method is pretty simple; we could make things more concise by inlining it using a lambda expression. The tagging setup for the "Fruits" rule then simply becomes:
 
         .Tagging("Fruits", with: token => token.ChildTags.OfType<Fruit>().ToArray())
 
