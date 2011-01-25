@@ -10,14 +10,14 @@ For example, to create a basic parser which strictly parses a single date in the
         EndOfString := /$/
     ";
 
-    var parser = ParserCompiler.Compile<object>(grammar);
+    Parser<Token> parser = ParserCompiler.Compile(grammar);
 
-For now, don't worry about the `<object>` type parameter; we'll get to that later. The short story here is that the [ParserCompiler](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/ParserCompiler.cs) will (rather circularly) use itself to parse your grammar and produce a new [Parser](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Parser.cs). Then, running the parser on some suitable input text will return a [Token](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Token.cs) which represents the root of the parse tree (in this case, a "Date" as specified in our grammar above, as the root grammar rule is always taken to be the first one):
+The short story here is that the [ParserCompiler](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/ParserCompiler.cs) will (rather circularly) use itself to parse your grammar and produce a new [Parser](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Parser.cs). Then, running the parser on some suitable input text will return a [Token](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Token.cs) which represents the root of the parse tree (in this case, a "Date" as specified in our grammar above, as the root grammar rule is always taken to be the first one):
 
     var text = "2010-01-01";
-    Token token = parser.ParseRaw(text);
+    Token token = parser.Parse(text);
 
-The `ParseRaw()` method parses a string and simply returns the raw, unprocessed parse tree as a Token. To get a quick idea of what the parse tree looks like, you can use the `ToXml()` method like so:
+For this parser, the `Parse()` method parses a string and simply returns the parse tree as a Token. To get a quick idea of what the parse tree looks like, you can use the `ToXml()` method like so:
 
     System.Console.WriteLine(token.ToXml(text));
 
@@ -46,6 +46,11 @@ For example, given one of the above tokens, to find the string representing the 
 The number of children possessed by the token is given by this:
 
     token.ChildCount
+
+The children can also be referred to as an `IEnumerable<Token>` sequence:
+
+    foreach (var child in token.Children)
+        // ...
 
 The starting and ending offsets in the original text matched by the token are given by:
 
@@ -77,7 +82,7 @@ We could modify the grammar given above like so:
 
 This says, "a DateList is an optional Date which may be followed by any number of commas-and-Dates, or nothing". The star `*` denotes zero-or-more of something, and the question mark `?` denotes that something is optional.
 
-In this case, the Token returned by `ParseRaw()` would represent a match for the "DateList" grammar rule, and would have a child for each "Date" and each comma, plus the "EndOfString". One way to find each "Date" child token is like this:
+In this case, the Token returned by `Parse()` would represent a match for the "DateList" grammar rule, and would have a child for each "Date" and each comma, plus the "EndOfString". One way to find each "Date" child token is like this:
 
     foreach (var child in token.Children) {
         if (child.Matched("Date"))
@@ -96,7 +101,13 @@ Because Iambic is a non-copying parser - for efficiency, it only keeps pointers 
 
 ### Can't we get an object representing what we parsed instead of tokens and strings?
 
-Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you convert the tokens into something more useful (say, a proper "Date" object). There's [[another example|A Slightly Less Simple Example]] which illustrates doing this, and more details about this can be found in [[Token Processing]].
+Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you do some processing on the tokens. This comes in two forms:
+
+1. Tokens can be tagged with a value, which can be retrieved using `token.Tag`.
+
+1. A new parser can be created from the original `Parser<Token>` which returns any other type, using a conversion you specify. For instance, you could create a `Parser<Date>` which returns instances of `Date`s.
+
+There's [[another example|A Slightly Less Simple Example]] which illustrates doing this, and more advanced details can be found in [[Token Processing]].
 
 
 ### Is the grammar a CFG?
