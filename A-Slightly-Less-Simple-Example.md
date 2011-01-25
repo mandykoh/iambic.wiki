@@ -29,7 +29,7 @@ We could build a corresponding parser like this:
 
     Parser<Token> parser = ParserCompiler.Compile(grammar);
 
-Notice that the parser returned from the `ParserCompiler` is of type `Parser<Token>`. This means that the parser parses text and produces a `Token`. Eventually, we want a `Parser<IEnumerable<Fruit>>` - a parser which returns a sequence of `Fruit` objects. However, for now the `Token` will do.
+Notice that the parser returned from the `ParserCompiler` is of type `Parser<Token>`. This means that the parser parses text and produces a `Token`. Eventually, we want a `Parser<Fruit[]>` - a parser which returns an array of `Fruit` objects. However, for now the single root `Token` will do.
 
 Iambic gives us a way to *tag* particular `Token`s with values. This turns out to be a convenient way to build a fruit collection from tokens.
 
@@ -37,68 +37,89 @@ At this point, our parser doesn't know of any *token tags* - that is, it only kn
 
 
 <br/>
-### Annotating tokens with other objects
+### Tagging tokens with useful information
 
-We do this by setting up token conversions:
+We do this by registering token tags:
 
-    var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
-        .Annotating("Name", with: GetNameOrColor)
-        .Annotating("Color", with: GetNameOrColor)
-        .Annotating("Fruit", with: token => new Fruit { Name = token[0].Value as string, Color = token[2].Value as string })
-        .Annotating("Fruits", with: MakeFruitList);
+    Parser<Token> parser = ParserCompiler.Compile(grammar)
+        .Tagging("Name", with: GetNameOrColor)
+        .Tagging("Color", with: GetNameOrColor)
+        .Tagging("Fruit", with: token => new Fruit { Name = token[0].Tag as string, Color = token[2].Tag as string })
+        .Tagging("Fruits", with: MakeFruitArray);
 
-The calls to `Annotating()` indicate that tokens produced by each of the named rules should be annotated with the value given by the specified annotation. Once an annotation is applied, its value can be found on the annotated token by accessing the `token.Value` property. Child tokens are always annotated before their parents.
+There's a few things going on here.
 
-For "Name" and "Color", we're asking the parser to call a `GetNameOrColor` method to find the value. We'll see how such a method is defined in a moment. For "Fruits", we're also specifying an annotation method; in this case, `MakeFruitList`.
+The calls to `Tagging()` indicate that tokens produced by each of the named rules should be annotated with the value returned by the specified delegate. Once a tag is applied, its value can be found on the token by accessing the `token.Tag` property. Child tokens are *always* tagged before their parents.
 
-However, for "Fruit", we've directly specified an annotation using a lambda expression. Note that it defines a delegate which accepts a token and a parsing context, then returns a new `Fruit` object. The new `Fruit` is constructed by setting its name to the first child's value, and the color to the third child's value. From the grammar, we know that a "Fruit" is made up of a "Name" followed by a "Separator" followed by a "Color", so we're taking the "Name" (first child) and the "Color" (third child) values.
+For "Name" and "Color", we're asking the parser to call a `GetNameOrColor` method to find the value. We'll see how such a method is defined in a moment. For "Fruits", we're also specifying a tagging method; in this case, `MakeFruitArray`.
 
-We've used an `as string` expression on each of the `Value` properties; how do we know that they are `string`s? The answer is in how we define `GetNameOrColor`:
+However, for "Fruit", we've directly specified a tag using a lambda expression. Note that it defines a delegate which accepts a token, then returns a new `Fruit` object. The new `Fruit` is constructed by setting its name to the first child's tag, and the color to the third child's tag. From the grammar, we know that a "Fruit" is made up of a "Name" followed by a "Separator" followed by a "Color", so we're taking the "Name" (first child) and the "Color" (third child) values.
+
+We've used an `as string` expression on each of the `Tag` properties; how do we know that they are `string`s? The answer is in how we define `GetNameOrColor`:
 
     static string GetNameOrColor(Token token, ParseContext context)
     {
         return context.MatchedText(token[1]);
     }
 
-The `GetNameOrColor` method returns the string matched by the second child of the token. For both the "Name" and "Color" rules in the grammar, the second child is the text matched by the "Word" rule (the first child is simply the "IgnorableSpace" which we don't care about). Because this method returns a string, tokens matched by both the "Name" and "Color" rules will be annotated with strings. This is why we can be sure that when the "Fruit" annotation is invoked, the "Name" and "Color" children have been annotated with their corresponding string values.
+The `GetNameOrColor` method returns the string matched by the second child of the token. For both the "Name" and "Color" rules in the grammar, the second child is the text matched by the "Word" rule (the first child is simply the "IgnorableSpace" which we don't care about). Because this method returns a string, tokens matched by both the "Name" and "Color" rules will be tagged with strings. Keep in mind that child tokens are always tagged before their parents. This way, we can be sure that when the "Fruit" tagging delegate is invoked, the "Name" and "Color" children have already been tagged with their corresponding string values.
 
-Similarly, when we get to annotating "Fruits", we know that each "Fruit" child has been annotated with its `Fruit` object. We can write the `MakeFruitList` method like so:
+Similarly, when we get to tagging "Fruits", we know that each "Fruit" child has been tagged with its `Fruit` object. We can write the `MakeFruitArray` method like so:
 
-    static List<Fruit> MakeFruitList(Token token)
+    static Fruit[] MakeFruitArray(Token token)
     {
-        var fruits = new List<Fruit>();
-        fruits.AddRange(token.ChildValues.OfType<Fruit>());
-        return fruits;
+        return token.ChildTags.OfType<Fruit>().ToArray();
     }
 
-This method creates a `List<Fruit>` and adds all children of the token which are `Fruit`; we know from the grammar that the last two children of a "Fruits" token will always be "IgnorableSpace" and "EndOfInput", so they will be safely ignored. The rest of the children are annotated with `Fruit` objects (because of the annotation described above), so they'll get added to the list, and then returned.
-
-Why did we choose `List<Fruit>` as the return type for `MakeFruitList`? We could theoretically have used `IEnumerable<Fruit>` or `Fruit[]` or some other collection type instead. The reason is that when we compiled our parser, we specified:
-
-    var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
-
-which gave us a `Parser<List<Fruit>>`, so whatever annotation we define for the root grammar rule "Fruits" must also return a `List<Fruit>`.
+This method uses `System.Linq` to find all the children of the token which are tagged with a `Fruit` object, and creates an array from all their tag values (ie. the `Fruit`s). We know from the grammar that the last two children of a "Fruits" token will always be "IgnorableSpace" and "EndOfInput", so they will be safely ignored. The rest of the children have been tagged with `Fruit` objects (because of the tagging described above), so they'll get added to the array, and then returned.
 
 
 <br/>
-### Simplifying things
+### Returning something other than Token
 
-If we'd wanted, we could have simplified things further by compiling the parser with a type of `IEnumerable<Fruit>` instead of `List<Fruit>`. Our `MakeFruitList` could then become:
+Once the tagging has been set up, the `Token` returned by the parser and its children will have their tagged values available through the `Tag` property. From above, we know that we're tagging the root tokens with a `Fruit[]`, so calling:
 
-    static IEnumerable<Fruit> MakeFruitList(Token token)
-    {
-        return token.ChildValues.OfType<Fruit>();
-    }
+    var token = parser.Parse(text);
+    var fruits = (Fruit[])token.Tag;
 
-or even more concisely, by getting rid of `MakeFruitList` altogether and simply registering the conversion with:
+will result in the `fruits` variable giving us the parsed `Fruit` objects.
 
-    Annotating("Fruits", with: token => token.ChildValues.OfType<Fruit>());
+This is better than working with an entire tree of tokens directly, but still somewhat clumsy. The solution is to derive a new parser from our `Parser<Token>` which returns the `Fruit[]` directly instead of the token it was tagged to. We'll modify our parser creation from above again:
 
-However for explanation's sake, we'll stick with creating a `List<Fruit>` for now.
+    Parser<Fruit[]> parser = ParserCompiler.Compile(grammar)
+        .Tagging("Name", with: GetNameOrColor)
+        .Tagging("Color", with: GetNameOrColor)
+        .Tagging("Fruit", with: token => new Fruit { Name = token[0].Tag as string, Color = token[2].Tag as string })
+        .Tagging("Fruits", with: MakeFruitArray)
+        .ConvertingResultUsing(token => token.Tag as Fruit[]);    // <-- New line
+
+Notice that the returned parser is now of type `Parser<Fruit[]>` - the `ConvertingResultUsing` method allows us to specify a conversion from the final `Token` to some other type, which (through implicit typing) becomes the new return type of the parser.
+
+Our conversion here simply takes the tag of the final token and casts it to a `Fruit[]` (which we know is safe because that's what the `MakeFruitArray` method returns as the tag for "Fruits").
+
+*(Aside: we could also have used the implicitly typed `var` instead of specifying the `Parser<Fruit[]>` type of the `parser` variable here, but we've left the full type in to make it more obvious what kind of parser we're getting.)*
+
+Now when we call `Parse()`, we directly get the `Fruit[]` instead of the `Token`:
+
+    Fruit[] fruits = parser.Parse(text);
+
+
+<br/>
+### Simplifying further
+
+Our `MakeFruitArray` method is pretty simple; we could make things more concise by inlining it using a lambda expression. The tagging setup then simply becomes:
+
+        .Tagging("Fruits", with: token => token.ChildTags.OfType<Fruit>().ToArray())
+
+We could also inline the `GetNameOrColor` tagging method used for the "Name" and "Color" rules, but because `GetNameOrColor` is used by both rules, it might look a little duplicated. Also note that `GetNameOrColor` accepts an additional `ParseContext` parameter than `MakeFruitArray` does not; Iambic gives us a few ways of specifying tagging and conversion to make things convenient. These are described in [[Token Processing]].
+
+The choice of specifying a tag using a lambda expression or using a separate method is a design decision that's up to you.
 
 
 <br/>
 ### Conclusion
+
+In the end, we have a parser object that can parse text and return an array of fruit.
 
 The full code listing looks like this:
 
@@ -123,14 +144,6 @@ The full code listing looks like this:
         }
     
     
-        static List<Fruit> MakeFruitList(Token token)
-        {
-            var fruits = new List<Fruit>();
-            fruits.AddRange(token.ChildValues.OfType<Fruit>());
-            return fruits;
-        }
-    
-    
         public static void Main(string[] args)
         {
             var text =
@@ -149,13 +162,14 @@ The full code listing looks like this:
                 EndOfInput := /$/
             ";
 
-            var parser = ParserCompiler.Compile<List<Fruit>>(grammar)
-                .Annotating("Name", with: GetNameOrColor)
-                .Annotating("Color", with: GetNameOrColor)
-                .Annotating("Fruit", with: token => new Fruit { Name = token[0].Value as string, Color = token[2].Value as string })
-                .Annotating("Fruits", with: MakeFruitList);
+            var parser = ParserCompiler.Compile(grammar)
+                .Tagging("Name", with: GetNameOrColor)
+                .Tagging("Color", with: GetNameOrColor)
+                .Tagging("Fruit", with: token => new Fruit { Name = token[0].Value as string, Color = token[2].Value as string })
+                .Tagging("Fruits", with: token => token.ChildTags.OfType<Fruit>().ToArray())
+                .ConvertingResultUsing(token => token.Tag as Fruit[]);
     
-            List<Fruit> fruits = parser.Parse(text);
+            var fruits = parser.Parse(text);
 
             foreach (var fruit in fruits)
                 Console.WriteLine(fruit.Name + " " + fruit.Color);
@@ -168,13 +182,13 @@ and the output will be:
     Lemon yellow
     Grape purple
 
-It may look like a lot of code just to parse a list of fruit, but keep in mind that there are many simplifications that could be made (as with `MakeFruitList` described above). And moreso, as your parsing needs become more advanced, the amount of parser code relative to other code will grow much smaller. In the end, there's really only three things at play here:
+It may look like a lot of code just to parse a list of fruit, but keep in mind that there are many simplifications that could be made (as with `MakeFruitArray` described above). And moreso, as your parsing needs become more advanced, the amount of parser code relative to other code will grow much smaller (and small grammar changes are easy to make - just modify the grammar). In the end, there's really only three things at play here:
 
-1. A grammar with some named constructs (eg. "Fruit", "Name")
+1. A grammar with some named constructs (eg. "Fruit", "Name").
 
-1. Some methods to return values (annotations) associated with pieces of grammar
+1. Some methods to return values (tags) associated with pieces of grammar.
 
-1. A way of tying those two things together (ie. calling Parser.Annotating())
+1. A conversion to get a final object from the parsed result token. 
 
 <br/>
-For more details about defining token annotations, see [[Token Processing]].
+For more details about defining token tags and conversions, see [[Token Processing]].
