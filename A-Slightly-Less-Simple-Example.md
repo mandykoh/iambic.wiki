@@ -27,11 +27,13 @@ We could build a corresponding parser like this:
         EndOfInput := /$/
     ";
 
-    var parser = ParserCompiler.Compile<List<Fruit>>(grammar);
+    Parser<Token> parser = ParserCompiler.Compile(grammar);
 
-Notice that we use the type parameter `<List<Fruit>>` when compiling the parser. This means that the returned parser will be of type `Parser<List<Fruit>>`, ie. a `Parser` which parses text and produces a `List` of `Fruit`s.
+Notice that the parser returned from the `ParserCompiler` is of type `Parser<Token>`. This means that the parser parses text and produces a `Token`. Eventually, we want a `Parser<IEnumerable<Fruit>>` - a parser which returns a sequence of `Fruit` objects. However, for now the `Token` will do.
 
-However, at this point, our parser doesn't know of any *token annotations* - that is, it only knows how to parse text and produce `Tokens`, but not how to produce `Fruit`. We need to tell it how to *annotate* those tokens with actual data.
+Iambic gives us a way to *tag* particular `Token`s with values. This turns out to be a convenient way to build a fruit collection from tokens.
+
+At this point, our parser doesn't know of any *token tags* - that is, it only knows how to parse text and produce `Tokens`, but not how to tag them. We need to tell it how to tag those tokens with useful data.
 
 
 <br/>
