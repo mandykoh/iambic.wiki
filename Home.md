@@ -35,6 +35,9 @@ Another one of Iambic's goals is to be powerful enough to build tools like IDE-s
 
 Iambic is also pretty good at composing grammars together (embedding one language inside another).
 
+Oh, and Iambic welcomes [[ports|Porting]] to other languages/platforms.
+
+
 <br/><br/>
 
 ## Why not just use regexes?
