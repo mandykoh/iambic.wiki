@@ -10,7 +10,7 @@ Using parentheses for grouping doesn't cause the contents to be nested as a chil
 
     Date := (Day '-' Month) '-' Year
 
-will still produce a token with exactly five child tokens, as if the parentheses weren't there.
+will still produce a token for "Date" with exactly five child tokens, as if the parentheses weren't there.
 
 
 <br/>
