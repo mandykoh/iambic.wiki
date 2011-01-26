@@ -21,3 +21,21 @@ Similarly, sequences of consecutive literals will cause a token to be produce pe
 produces a token for "LongArrow" with three children. Iambic does not automatically concatenate consecutive literals, because that would make it somewhat confusing to determine what tokens are produced. In this case, the rule could be modified to produce a single terminal (and match the same text) like so:
 
     LongArrow := '==>'
+
+
+<br/>
+## Watch for very deep grammars
+
+Deeply nested grammars can produce excess tokens as well as take longer to parse. Watch for unnecessarily deep nesting, such as the following:
+
+    Assignment := LValue AssignmentOperator Expression
+    AssignmentOperator := ColonEquals
+    ColonEquals := Colon Equals
+    Colon := ':'
+    Equals := '='
+
+It's unlikely that we'd need to break the syntax down so excessively. The following equivalent grammar may do instead, and produces much fewer tokens (and is arguably easier to follow):
+
+    Assignment := LValue ':=' Expression
+
+If this is too concise, it's always straightforward to break it down further (eg. bring back the "AssignmentOperator" rule) to a desired/useful level.
