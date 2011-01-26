@@ -67,6 +67,7 @@ produce a token (for "LastWord" and "PenultimateWord", respectively) with only o
 
 
 <br/><br/>
+---
 ## Token Tagging
 
 Tags can be registered for each grammar rule by supplying a rule name and delegate to the the `Parser.Tagging` methods. After a tag delegate is registered for a grammar rule, it is executed for each token produced by the rule when parsing is successful, and the return value is assigned to the tokens' `Tag` property. This tagging is performed in a depth-first manner, so that when a tag delegate is executed for a token, the token's children are guaranteed to have been tagged.
@@ -88,6 +89,7 @@ All four forms return an `object` as the tag value. The first three forms accept
 
 
 <br/><br/>
+---
 ## Result Conversion
 
 Parsers compiled using `ParserCompiler.Compile` are always of the type `Parser<Token>` and return a token which is the root of the parse tree when `Parser.Parse` is successful. Parsers with different return types may be obtained by calling the `Parser.ConvertingResultUsing` and supplying a token conversion delegate. The delegate is invoked after parsing is successful and any registered tagging is applied, and the return value of the delegate is returned by `Parser.Parse`.
