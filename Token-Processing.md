@@ -6,11 +6,11 @@ This section describes how [[grammar expressions|Grammar Specification]] produce
 <br/>
 ### Literals
 
-Literals in a sequence are not concatenated, and each produce a token when matched. For instance:
+Literals in a sequence are not concatenated, and each literal produces a token when matched. For instance:
 
     ABC := 'a' 'b' 'c'
 
-produces a token for "ABC" with three children.
+produces a token for "ABC" with three children. The same applies for regex patterns (literal patterns between `//` slashes).
 
 
 <br/>
