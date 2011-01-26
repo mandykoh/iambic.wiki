@@ -51,7 +51,7 @@ There's a few things going on here.
 
 The calls to `Tagging()` indicate that tokens produced by each of the named rules should be annotated with the value returned by the specified delegate. Once a tag is applied, its value can be found on the token by accessing the `token.Tag` property. Child tokens are *always* tagged before their parents.
 
-For "Name" and "Color", we're asking the parser to call a `GetNameOrColor` method to find the value. We'll see how such a method is defined in a moment. For "Fruits", we're also specifying a tagging method; in this case, `MakeFruitArray`.
+For "Name" and "Color", we're asking the parser to call a `GetNameOrColor` method to find the value and assign it to the `Tag` property of the tokens representing "Name and "Color". We'll see how such a method is defined in a moment. For "Fruits", we're also specifying a tagging method; in this case, `MakeFruitArray`.
 
 However, for "Fruit", we've directly specified a tag using a lambda expression. Note that it defines a delegate which accepts a token, then returns a new `Fruit` object. The new `Fruit` is constructed by setting its name to the first child's tag, and the color to the third child's tag. From the grammar, we know that a "Fruit" is made up of a "Name" followed by a "Separator" followed by a "Color", so we're taking the "Name" (first child) and the "Color" (third child) values.
 
