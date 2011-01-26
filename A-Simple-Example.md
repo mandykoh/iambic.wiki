@@ -101,7 +101,7 @@ Because Iambic is a non-copying parser - for efficiency, it only keeps pointers 
 
 ### Can't we get an object representing what we parsed instead of tokens and strings?
 
-Of course, tokens by themselves aren't much use, so Iambic also provides ways to let you do some processing on the tokens. This comes in two forms:
+Of course tokens by themselves aren't much use beyond extracting bits of text, so Iambic also provides ways to let you do some processing on the tokens. This comes in two forms:
 
 1. Tokens can be tagged with a value, which can be retrieved using `token.Tag`.
 
