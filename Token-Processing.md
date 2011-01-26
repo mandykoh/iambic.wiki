@@ -20,13 +20,15 @@ Using parentheses for grouping doesn't cause the contents to be nested as a chil
 
     Date := (Day '-' Month) '-' Year
 
-will still produce a token for "Date" with exactly five child tokens, as if the parentheses weren't there.
+will still produce a token for "Date" with exactly five child tokens (two dashes and the day, month, and year), as if the parentheses weren't there.
+
+Grouping only serves to control the scope of other operators (such as the quantifiers `*`, `+`, and `?` or the existential predicates `&` and `!`). Tokens are always generated (or omitted) as though the parentheses aren't there, though the quantifier operators applied to a parenthesised group will cause the tokens to be generated/omitted as a (non-nested) group.
 
 
 <br/>
 ### Quantifiers
 
-The optional (`?`) and zero-or-more (`*`) quantifier operators only produce a token if their operand matches at least once. The zero-or-more quantifier produces a token for each match. For example:
+The optional (`?`) and zero-or-more (`*`) quantifier operators only produce a token if their operand matches at least once. For example:
 
     Name := FirstName Surname?
 
@@ -35,6 +37,12 @@ produces a token for "Name" which always has a "FirstName" child but may or may 
     Date := (Day Month)? Year
 
 produces a token for "Date" which either has one child (the "Year"), or three children (the "Day", "Month", and "Year").
+
+The zero-or-more (`*`) and one-or-more (`+`) quantifiers produce a token for each match. So the rule:
+
+    Word := Letter*
+
+produces a token for "Word" with one child token for each match of "Letter".
 
 
 <br/>
@@ -45,6 +53,17 @@ Referencing another rule in a grammar expression always produces a token. For ex
     Name := Word
 
 produces a token for "Name" which has exactly one child token for "Word".
+
+
+<br/>
+### Existential Predicates
+
+The match (`&`) and not-match (`!`) predicate operators cause their operands to never produce a token. For example, both of the rules:
+
+    LastWord := Word &FullStop
+    PenultimateWord := Word !FullStop
+
+produce a token (for "LastWord" and "PenultimateWord", respectively) with only one child token for "Word".
 
 
 <br/><br/>
