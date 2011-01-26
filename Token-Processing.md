@@ -71,6 +71,8 @@ produce a token (for "LastWord" and "PenultimateWord", respectively) with only o
 
 Tags can be registered for each grammar rule by supplying a rule name and delegate to the the `Parser.Tagging` methods. After a tag delegate is registered for a grammar rule, it is executed for each token produced by the rule when parsing is successful, and the return value is assigned to the tokens' `Tag` property. This tagging is performed in a depth-first manner, so that when a tag delegate is executed for a token, the token's children are guaranteed to have been tagged.
 
+Each rule may have one registered tag delegate. If a tag is registered for a rule that already has a tag delegate, the first delegate is replaced.
+
 If no tag is registered for a rule, the tokens produced by the rule will have a `Tag` property of `null`.
 
 Tags can also be registered for a custom matcher by supplying its name instead of the name of a rule.
