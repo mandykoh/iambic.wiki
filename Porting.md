@@ -9,4 +9,4 @@ Some difficulties in porting Iambic may be:
 * **Tokens as value types** - The `Token`s produced by Iambic are value types. This is mostly a memory usage optimisation; the tokens can be directly converted to reference types (ie. "objects" in Java) with little change in semantics for the parser (it'll just cost more memory, and traversing parse trees may be a little more expensive).
 
 <br/>
-If you're considering a port, feel free to contact me (naucera on GitHub) with questions.
+If you're considering a port, feel free to contact me (naucera on GitHub) with questions (or just to let me know!).
