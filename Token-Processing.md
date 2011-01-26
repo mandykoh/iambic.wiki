@@ -22,7 +22,7 @@ Using parentheses for grouping doesn't cause the contents to be nested as a chil
 
 will still produce a token for "Date" with exactly five child tokens (two dashes and the day, month, and year), as if the parentheses weren't there.
 
-Grouping only serves to control the scope of other operators (such as the quantifiers `*`, `+`, and `?` or the existential predicates `&` and `!`). Tokens are always generated (or omitted) as though the parentheses aren't there, though the quantifier operators applied to a parenthesised group will cause the tokens to be generated/omitted as a (non-nested) group.
+Grouping only serves to control the scope of other operators (such as the quantifiers `*`, `+`, and `?` or the existential predicates `&` and `!`). Tokens are always generated (or omitted) as though the parentheses aren't there, though the quantifier operators applied to a parenthesised group will cause the tokens to all be generated/omitted together.
 
 
 <br/>
