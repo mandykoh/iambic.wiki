@@ -4,6 +4,16 @@ This section describes how grammar expressions tokens when matched, and how to t
 ## Grammar Expressions and Tokens
 
 <br/>
+### Literals
+
+Literals in a sequence are not concatenated, and each produce a token when matched. For instance:
+
+    ABC := 'a' 'b' 'c'
+
+produces a token for "ABC" with three children.
+
+
+<br/>
 ### Grouping Parentheses
 
 Using parentheses for grouping doesn't cause the contents to be nested as a child. That is:
