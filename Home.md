@@ -23,7 +23,7 @@
 
 ## What is this?
 
-Iambic is a modern, general purpose parser generator library for .NET especially suited to embedding. Use Iambic for adding expression support to your apps, building compilers for your own programming languages, code editors with syntax highlighting and error markup, or simply for parsing structured data formats.
+Iambic is a modern, general purpose parser generator library for .NET especially suited to embedding. Use Iambic to add expression evaluation support to your apps, build compilers for your own programming/scripting languages, make code editors with syntax highlighting and error markup, or simply to parse structured data formats.
 
 Iambic can be classified as a [Parsing Expression Grammar](http://pdos.csail.mit.edu/~baford/packrat/popl04/) library, and the parsers it builds can be classified as [recursive descent](http://en.wikipedia.org/wiki/Recursive_descent_parser) parsers of the [Packrat parser](http://pdos.csail.mit.edu/~baford/packrat/thesis/) family, which offer guaranteed O(n) parsing performance with bounded O(n) memory usage. It is both a [parser combinator](http://en.wikipedia.org/wiki/Parser_combinator) library as well as a [parser generator](http://en.wikipedia.org/wiki/Compiler-compiler) that uses grammars (PEGs, to be exact) specified as text.
 
