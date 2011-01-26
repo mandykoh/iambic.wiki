@@ -13,3 +13,11 @@ We end up with:
 
     Word := IgnorableSpace? /[a-z][A-Z]+/    // IgnorableSpace is optional
     IgnorableSpace := /\s+/                  // Matches any non-zero amount of whitespace
+
+Similarly, sequences of consecutive literals will cause a token to be produce per literal. For example:
+
+   LongArrow := '=' '=' '>'
+
+produces a token for "LongArrow" with three children. Iambic does not automatically concatenate consecutive literals, because that would make it somewhat confusing to determine what tokens are produced. In this case, the rule could be modified to produce a single terminal (and match the same text) like so:
+
+   LongArrow := '==>'
