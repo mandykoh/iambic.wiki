@@ -92,8 +92,8 @@ Parsers compiled using `ParserCompiler.Compile` are always of the type `Parser<T
 
 Token conversions may take three different forms of arguments, and the `Parser.ConvertingResultUsing` methods will accept any of the forms:
 
-1. delegate T TokenConversion<T>(Token token, ParseContext context, object[] args)
-1. delegate T TokenConversion<T>(Token token, ParseContext context)
-1. delegate T TokenConversion<T>(Token token)
+1. delegate T TokenConversion&lt;T&gt;(Token token, ParseContext context, object[] args)
+1. delegate T TokenConversion&lt;T&gt;(Token token, ParseContext context)
+1. delegate T TokenConversion&lt;T&gt;(Token token)
 
 All three forms return a value of the target type for the conversion. The first three forms accept the `Token` which is being converted (the parse tree root). The first two forms accept the `ParseContext` of the parsing process. And the first form accepts the optional parameters passed to the `Parser.Parse` method.
