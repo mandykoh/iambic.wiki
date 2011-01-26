@@ -16,7 +16,7 @@ produces a token for "ABC" with three children.
 <br/>
 ### Grouping Parentheses
 
-Using parentheses for grouping doesn't cause the contents to be nested as a child. That is:
+Using parentheses for grouping doesn't cause the contents to be nested as a child token. That is:
 
     Date := (Day '-' Month) '-' Year
 
