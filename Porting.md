@@ -6,7 +6,7 @@ Some difficulties in porting Iambic may be:
 
 * **Lack of lambdas/delegates/anonymous functions** - These features are used by Iambic to provide support for tagging and result conversion. These can be substituted for whatever the target language's analogue for function pointers happens to be (eg. anonymous classes implementing an interface in Java versions up to 6).
 
-* **Tokens as value types** - The `Token`s produced by Iambic are value types. This is mostly a memory usage optimisation; the tokens can be directly converted to reference types (ie. "objects" in Java) with little change in semantics for the parser (it'll just cost more memory, and traversing parse trees may be a little more expensive).
+* **Tokens as value types** - The `Token`s produced by Iambic are value types. This is mostly a memory usage optimisation; with a little thinking, the tokens can be directly converted to reference types (ie. "objects" in Java) with little change in semantics for the parser (it'll just cost more memory, and traversing parse trees may be a little more expensive).
 
 <br/>
 If you're considering a port, feel free to contact me (naucera on GitHub) with questions (or just to let me know!).
