@@ -27,6 +27,8 @@ Iambic is a modern general purpose parser library for building parsers/compilers
 
 Iambic can be classified as a [Parsing Expression Grammar](http://pdos.csail.mit.edu/~baford/packrat/popl04/) library, and the parsers it builds can be classified as [recursive descent](http://en.wikipedia.org/wiki/Recursive_descent_parser) parsers of the [Packrat parser](http://pdos.csail.mit.edu/~baford/packrat/thesis/) family, which offer guaranteed O(n) parsing performance with bounded O(n) memory usage. It is both a [parser combinator](http://en.wikipedia.org/wiki/Parser_combinator) library as well as a [parser generator](http://en.wikipedia.org/wiki/Compiler-compiler) that uses grammars (PEGs, to be exact) specified as text.
 
+Iambic is its own user - it uses itself to compile parsers. This helps to enforce Iambic's correctness and ease of use. (Of course, Iambic also has its own suite of tests.) 
+
 Iambic is nimble, flexible, extensible, and light. One of the goals of Iambic is to fill the gap when something more powerful than regular expressions is required but the available parser generators are too unwieldy (which usually results in hacking together some regular expressions and string manipulation).
 
 Another one of Iambic's goals is to be powerful enough to build tools like IDE-style code editors, so it also supports automatic error recovery and the metadata for highlighting syntax errors and reporting compile problems.
