@@ -10,6 +10,8 @@
 * [[Syntax Error Handling]]
 * [[Custom Matchers]]
 * [[Error Messages]]
+* [[Performance Considerations]]
+* [[Porting]]
 
 
 ** Guides **
