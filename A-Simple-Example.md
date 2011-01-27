@@ -1,4 +1,4 @@
-Iambic is a parser combinator library, meaning that you can construct parsers programmatically by instantiating the classes that represent the basic grammar elements. However, the preferred way to use it is by using the [[grammar specification language|Grammar Specification]] to compile a parser.
+Iambic is a parser combinator library, meaning that you can construct parsers programmatically by instantiating the classes that represent the basic grammar elements. However, the preferred way to use it is by using the [[grammar specification language|Specifying Grammars]] to compile a parser.
 
 For example, to create a basic parser which strictly parses a single date in the YYYY-MM-DD form and rejects anything else, you could do this:
 
@@ -117,4 +117,4 @@ No, it's a PEG - a [Parsing Expression Grammar](http://pdos.csail.mit.edu/~bafor
 
 ### What else can we do with the grammar?
 
-For more details on how to express various things, take a look at [[Grammar Specification]].
+For more details on how to express various things, take a look at [[Specifying Grammars]].
