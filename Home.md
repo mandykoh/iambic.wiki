@@ -5,7 +5,7 @@
 ** Reference **
 
 * [Downloads and API Documentation](http://github.com/naucera/iambic/archives/master)
-* [[Grammar Specification]]
+* [[Specifying Grammars]]
 * [[Token Processing]]
 * [[Syntax Error Handling]]
 * [[Custom Matchers]]
