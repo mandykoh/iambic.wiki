@@ -82,3 +82,8 @@ CustomMatcher := (/\{\w+\}/ Ignorable?)
     EndOfLine := (/\r?\n/ || EndOfInput)
 
 (In fact, Iambic uses a parser which exactly matches this for generating parsers from grammars.)
+
+
+h2. Tokenisation
+
+For details about how grammar expressions produce tokens, please see [[Token Processing]].
