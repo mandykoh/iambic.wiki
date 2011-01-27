@@ -40,6 +40,31 @@ Iambic uses the following standard PEG constructs:
 
 h2. Examples
 
+Matching a literal string:
+
+pre. HelloWorld := 'Hello, World!'    // Matches "Hello, World!"
+
+Apostrophes can be escaped with a backslash (`\`), and backslashes are escaped with a double backslash (`\\`):
+
+pre. BobsParser := 'Bob\'s parser'    // Matches "Bob's parser"
+
+Matching a regex pattern (using `System.Text.RegularExpressions` syntax):
+
+pre. ABCs := /a*b*c*/    // Matches any a's followed by b's followed by c's
+
+Forward slashes can be escaped with a backslash (`\`), and backslashes are escaped with a double backslash (`\\`):
+
+pre. BlackOrWhite := /Black\/White/    // Matches "Black/White"
+
+Expressions in a sequence are matched one after another:
+
+pre. QuickFox := 'Quick' 'Brown' 'Fox'    // Matches "QuickBrownFox"
+
+Quantifiers can be used to match an expression optionally (`?`), to match it any number of times (`*`), and to match it one or more times (`+`):
+
+pre. Number := '-'? /[0-9]+/    // Matches any digits with an optional negative sign, eg. 123 or -8
+Arrow := '='+ '>'          // Matches one or more = signs followed by a >, eg. => or =====>
+
 A grammar to match basic arithmetic expressions:
 
 pre. Expression := Sum
