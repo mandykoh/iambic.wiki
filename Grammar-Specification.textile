@@ -78,7 +78,7 @@ The ordered choice (<code>||</code>) operator creates an alternation - a match o
 
 pre. Vegetable := 'Cauliflower' || 'Broccoli' || 'Asparagus'    // Matches one of "Cauliflower", "Broccoli" or "Asparagus"
 
-Ordered choices are, as their name implies, ordered - they match the first expression from left to right:
+Ordered choices are, as their name implies, ordered - they match the first expression from left to right. This is different to other traditional formalisms, and the reason why PEGs are non-ambiguous:
 
 pre. Vegetable := 'Pea' || 'Peanut'    // Can never match "Peanut", because "Pea" will always match first
 
