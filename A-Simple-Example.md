@@ -12,7 +12,7 @@ For example, to create a basic parser which strictly parses a single date in the
 
     Parser<Token> parser = ParserCompiler.Compile(grammar);
 
-The short story here is that the [ParserCompiler](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/ParserCompiler.cs) will (rather circularly) use itself to parse your grammar and produce a new [Parser](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Parser.cs). Then, running the parser on some suitable input text will return a [Token](http://github.com/naucera/iambic/blob/master/main/cs/Naucera/Iambic/Token.cs) which represents the root of the parse tree (in this case, a "Date" as specified in our grammar above, as the root grammar rule is always taken to be the first one):
+The short story here is that the [ParserCompiler](http://naucera.github.com/iambic/api/Naucera.Iambic/ParserCompiler.html) will (rather circularly) use itself to parse your grammar and produce a new [Parser](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html). Then, running the parser on some suitable input text will return a [Token](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) which represents the root of the parse tree (in this case, a "Date" as specified in our grammar above, as the root grammar rule is always taken to be the first one):
 
     var text = "2010-01-01";
     Token token = parser.Parse(text);
