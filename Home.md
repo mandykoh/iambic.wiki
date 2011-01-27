@@ -4,7 +4,8 @@
 
 ** Reference **
 
-* [Downloads and API Documentation](http://github.com/naucera/iambic/archives/master)
+* [Downloads](http://github.com/naucera/iambic/archives/master)
+* [API Documentation](http://naucera.github.com/iambic/api/)
 * [[Specifying Grammars]]
 * [[Token Processing]]
 * [[Syntax Error Handling]]
