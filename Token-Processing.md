@@ -1,4 +1,4 @@
-This section describes how [[grammar expressions|Grammar Specification]] produce tokens when matched, and how to tag matched tokens with values as well as how to convert the final parse tree into another object.
+This section describes how [[grammar expressions|Specifying Grammars]] produce tokens when matched, and how to tag matched tokens with values as well as how to convert the final parse tree into another object.
 
 <br/>
 ## Grammar Expressions and Tokens
