@@ -38,13 +38,18 @@ Iambic uses the following standard PEG constructs:
 |*Not-Match Predicate*|!e|Matches the expression against the input string, returning a successful match only if the expression doesn't match, and consuming no input.|
 
 
+h2. Tokenisation
+
+For details about how grammar expressions produce tokens, please see [[Token Processing]].
+
+
 h2. Examples
 
 Matching a literal string:
 
 pre. HelloWorld := 'Hello, World!'    // Matches "Hello, World!"
 
-Apostrophes can be escaped with a backslash (`\`), and backslashes are escaped with a double backslash (`\\`):
+Apostrophes can be escaped with a backslash (<code>\</code>), and backslashes are escaped with a double backslash (<code>\\</code>):
 
 pre. BobsParser := 'Bob\'s parser'    // Matches "Bob's parser"
 
@@ -52,7 +57,7 @@ Matching a regex pattern (using <code>System.Text.RegularExpressions</code> synt
 
 pre. ABCs := /a*b*c*/    // Matches any a's followed by b's followed by c's
 
-Forward slashes can be escaped with a backslash (`\`), and backslashes are escaped with a double backslash (`\\`):
+Forward slashes can be escaped with a backslash (<code>\</code>), and backslashes are escaped with a double backslash (<code>\\</code>):
 
 pre. BlackOrWhite := /Black\/White/    // Matches "Black/White"
 
@@ -60,7 +65,7 @@ Expressions in a sequence are matched one after another:
 
 pre. QuickFox := 'Quick' 'Brown' 'Fox'    // Matches "QuickBrownFox"
 
-Quantifiers can be used to match an expression optionally (`?`), to match it any number of times (`*`), and to match it one or more times (`+`):
+Quantifiers can be used to match an expression optionally (<code>?</code>), to match it any number of times (<code>*</code>), and to match it one or more times (<code>+</code>):
 
 pre. Number := '-'? /[0-9]+/    // Matches any digits preceded by an optional negative sign, eg. "123" or "-8"
 Arrow := '='+ '>'          // Matches one or more = signs followed by a >, eg. "=>" or "=====>"
@@ -68,6 +73,14 @@ Arrow := '='+ '>'          // Matches one or more = signs followed by a >, eg. "
 Parentheses group expressions together so that quantifiers and other operators affect the whole group:
 
 pre. NumberList := /[0-9]+/ (',' /[0-9]+/)*    // Matches a number followed by any number of comma-number pairs, eg. "1,2,3"
+
+The ordered choice (<code>||</code>) operator creates an alternation - a match of one expression out of a few possibilities:
+
+pre. Vegetable := 'Cauliflower' || 'Broccoli' || 'Asparagus'    // Matches one of "Cauliflower", "Broccoli" or "Asparagus"
+
+Ordered choices are, as their name implies, ordered - they match the first expression from left to right:
+
+pre. Vegetable := 'Pea' || 'Peanut'    // Can never match "Peanut", because "Pea" will always match first
 
 A grammar to match basic arithmetic expressions:
 
@@ -111,8 +124,3 @@ CustomMatcher := (/\{\w+\}/ Ignorable?)
     EndOfLine := (/\r?\n/ || EndOfInput)
 
 (In fact, Iambic uses a parser which exactly matches this for generating parsers from grammars.)
-
-
-h2. Tokenisation
-
-For details about how grammar expressions produce tokens, please see [[Token Processing]].
