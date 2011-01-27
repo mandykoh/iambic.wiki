@@ -48,7 +48,7 @@ Apostrophes can be escaped with a backslash (`\`), and backslashes are escaped w
 
 pre. BobsParser := 'Bob\'s parser'    // Matches "Bob's parser"
 
-Matching a regex pattern (using `System.Text.RegularExpressions` syntax):
+Matching a regex pattern (using <code>System.Text.RegularExpressions</code> syntax):
 
 pre. ABCs := /a*b*c*/    // Matches any a's followed by b's followed by c's
 
@@ -64,6 +64,10 @@ Quantifiers can be used to match an expression optionally (`?`), to match it any
 
 pre. Number := '-'? /[0-9]+/    // Matches any digits preceded by an optional negative sign, eg. "123" or "-8"
 Arrow := '='+ '>'          // Matches one or more = signs followed by a >, eg. "=>" or "=====>"
+
+Parentheses group expressions together so that quantifiers and other operators affect the whole group:
+
+pre. NumberList := /[0-9]+/ (',' /[0-9]+/)*    // Matches a number followed by any number of comma-number pairs, eg. "1,2,3"
 
 A grammar to match basic arithmetic expressions:
 
