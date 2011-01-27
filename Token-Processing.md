@@ -70,34 +70,34 @@ produce a token (for "LastWord" and "PenultimateWord", respectively) with only o
 ---
 ## Token Tagging
 
-Tags can be registered for each grammar rule by supplying a rule name and delegate to the the `Parser.Tagging` methods. After a tag delegate is registered for a grammar rule, it is executed for each token produced by the rule when parsing is successful, and the return value is assigned to the tokens' `Tag` property. This tagging is performed in a depth-first manner, so that when a tag delegate is executed for a token, the token's children are guaranteed to have been tagged.
+Tags can be registered for each grammar rule by supplying a rule name and delegate to the the [`Parser.Tagging`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) methods. After a tag delegate is registered for a grammar rule, it is executed for each token produced by the rule when parsing is successful, and the return value is assigned to the tokens' [`Tag`](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) property. This tagging is performed in a depth-first manner, so that when a tag delegate is executed for a token, the token's children are guaranteed to have been tagged.
 
 Each rule may have one registered tag delegate. If a tag is registered for a rule that already has a tag delegate, the first delegate is replaced.
 
-If no tag is registered for a rule, the tokens produced by the rule will have a `Tag` property of `null`.
+If no tag is registered for a rule, the tokens produced by the rule will have a [`Tag`](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) property of `null`.
 
 Tags can also be registered for a custom matcher by supplying its name instead of the name of a rule.
 
-Tag delegates may take four different forms of arguments, and the `Parser.Tagging` methods will accept any of the forms:
+Tag delegates may take four different forms of arguments, and the [`Parser.Tagging`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) methods will accept any of the forms:
 
 1. delegate object TokenTag(Token token, ParseContext context, object[] args)
 1. delegate object TokenTag(Token token, ParseContext context)
 1. delegate object TokenTag(Token token)
 1. delegate object TokenTag()
 
-All four forms return an `object` as the tag value. The first three forms accept the `Token` which is being tagged. The first two forms accept the `ParseContext` of the parsing process relevant to the token. And the first form accepts the optional parameters passed to the `Parser.Parse` method.
+All four forms return an `object` as the tag value. The first three forms accept the [`Token`](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) which is being tagged. The first two forms accept the [`ParseContext`](http://naucera.github.com/iambic/api/Naucera.Iambic/ParseContext.html) of the parsing process relevant to the token. And the first form accepts the optional parameters passed to the [`Parser.Parse`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) method.
 
 
 <br/><br/>
 ---
 ## Result Conversion
 
-Parsers compiled using `ParserCompiler.Compile` are always of the type `Parser<Token>` and return a token which is the root of the parse tree when `Parser.Parse` is successful. Parsers with different return types may be obtained by calling the `Parser.ConvertingResultUsing` and supplying a token conversion delegate. The delegate is invoked after parsing is successful and any registered tagging is applied, and the return value of the delegate is returned by `Parser.Parse`.
+Parsers compiled using [`ParserCompiler.Compile`](http://naucera.github.com/iambic/api/Naucera.Iambic/ParserCompiler.html) are always of the type [`Parser<Token>`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) and return a [`Token`](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) which is the root of the parse tree when [`Parser.Parse`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) is successful. Parsers with different return types may be obtained by calling the [`Parser.ConvertingResultUsing`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) and supplying a token conversion delegate. The delegate is invoked after parsing is successful and any registered tagging is applied, and the return value of the delegate is returned by [`Parser.Parse`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html).
 
-Token conversions may take three different forms of arguments, and the `Parser.ConvertingResultUsing` methods will accept any of the forms:
+Token conversions may take three different forms of arguments, and the [`Parser.ConvertingResultUsing`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) methods will accept any of the forms:
 
 1. delegate T TokenConversion&lt;T&gt;(Token token, ParseContext context, object[] args)
 1. delegate T TokenConversion&lt;T&gt;(Token token, ParseContext context)
 1. delegate T TokenConversion&lt;T&gt;(Token token)
 
-All three forms return a value of the target type for the conversion. The first three forms accept the `Token` which is being converted (the parse tree root). The first two forms accept the `ParseContext` of the parsing process. And the first form accepts the optional parameters passed to the `Parser.Parse` method.
+All three forms return a value of the target type for the conversion. The first three forms accept the [`Token`](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) which is being converted (the parse tree root). The first two forms accept the [`ParseContext`](http://naucera.github.com/iambic/api/Naucera.Iambic/ParseContext.html) of the parsing process. And the first form accepts the optional parameters passed to the [`Parser.Parse`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) method.
