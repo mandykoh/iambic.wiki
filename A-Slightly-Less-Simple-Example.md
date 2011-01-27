@@ -29,7 +29,7 @@ We could build a corresponding parser like this:
 
     Parser<Token> parser = ParserCompiler.Compile(grammar);
 
-Notice that the parser returned from the [`ParserCompiler`](http://naucera.github.com/iambic/api/Naucera.Iambic/ParserCompiler.html) is of type `Parser<Token>`. This means that the parser parses text and produces a [`Token`](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) (which represents the root node of the parse tree). Eventually, we want a `Parser<Fruit[]>` - a parser which returns an array of `Fruit` objects. However, for now the single root `Token` will do.
+Notice that the parser returned from the [`ParserCompiler`](http://naucera.github.com/iambic/api/Naucera.Iambic/ParserCompiler.html) is of type [`Parser<Token>`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html). This means that the parser parses text and produces a [`Token`](http://naucera.github.com/iambic/api/Naucera.Iambic/Token.html) (which represents the root node of the parse tree). Eventually, we want a `Parser<Fruit[]>` - a parser which returns an array of `Fruit` objects. However, for now the single root `Token` will do.
 
 Iambic gives us a way to *tag* particular `Token`s with values. This turns out to be a convenient way to build a fruit collection from tokens.
 
