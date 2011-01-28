@@ -17,7 +17,11 @@ The short story here is that the [ParserCompiler](http://naucera.github.com/iamb
     var text = "2010-01-01";
     Token token = parser.Parse(text);
 
-For this parser, the `Parse()` method parses a string and simply returns the parse tree as a Token. To get a quick idea of what the parse tree looks like, you can use the `ToXml()` method like so:
+For this parser, the `Parse()` method parses a string and simply returns the parse tree as a Token. This token represents a tree of tokens (via its nested children) which looks like this:
+
+![Simple parse tree of tokens](http://naucera.github.com/iambic/images/wiki/simple-example-1.png)
+
+To programmatically get a quick idea of what the parse tree looks like, you can use the `ToXml()` method like so:
 
     System.Console.WriteLine(token.ToXml(text));
 
