@@ -4,14 +4,13 @@ This section describes how [[grammar expressions|Specifying Grammars]] produce t
 ## Grammar Expressions and Tokens
 
 <br/>
-### Literals
+### Literals and Regex Patterns
 
-Literals in a sequence are not concatenated, and each literal produces a token when matched. For instance:
+Literals and regexes in a sequence are not concatenated, and each produces a token when matched. For instance:
 
     ABC := 'a' 'b' 'c'
 
-produces a token for "ABC" with three children. The same applies for regex patterns (literal patterns between `//` slashes).
-
+produces a token for the rule "ABC" with three child tokens. Literals and regexes matching empty strings also still produce a token.
 
 <br/>
 ### Grouping Parentheses
