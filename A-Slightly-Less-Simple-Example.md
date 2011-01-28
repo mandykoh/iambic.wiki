@@ -73,6 +73,9 @@ Similarly, when we get to tagging "Fruits", we know that each "Fruit" child has 
 
 This method uses `System.Linq` to find all the children of the token which are tagged with a `Fruit` object, and creates an array from all their tag values (ie. the `Fruit`s). We know from the grammar that the last two children of a "Fruits" token will always be "IgnorableSpace" and "EndOfInput", so they will be safely ignored. The rest of the children have been tagged with `Fruit` objects (because of the tagging described above), so they'll get added to the array, and then returned.
 
+The final tagged parse tree looks like this:
+![Tagged parse tree](http://naucera.github.com/iambic/images/wiki/less-simple-example-1.png)
+
 
 <br/>
 ### Returning something other than Token
