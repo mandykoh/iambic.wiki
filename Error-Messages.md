@@ -10,7 +10,7 @@ The following grammar would cause a [`SyntaxException`](http://naucera.github.co
 
 Semantic errors result in [`ParserCompiler.Compile`](http://naucera.github.com/iambic/api/Naucera.Iambic/ParserCompiler.html) throwing an [`InvalidGrammarException`](http://naucera.github.com/iambic/api/Naucera.Iambic/InvalidGrammarException.html) indicating the error. An `InvalidGrammarException` may furthermore be of one of the following subtypes:
 
-[`CircularDefinitionException`](http://naucera.github.com/iambic/api/Naucera.Iambic.Expressions/CircularDefinitionException.html)s indicate that the grammar contains an unresolvable circular path. The following grammar produces this error due to "A" eventually being defined in terms of itself via "C":
+[`CircularDefinitionException`](http://naucera.github.com/iambic/api/Naucera.Iambic.Expressions/CircularDefinitionException.html)s indicate that the grammar contains an unresolvable circular path (known as *left-recursion*). The following grammar produces this error due to "A" eventually being defined in terms of itself via "C":
 
     A := B
     B := C
