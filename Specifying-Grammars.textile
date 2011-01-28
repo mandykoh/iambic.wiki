@@ -94,6 +94,15 @@ LastWord := Word &FullStop
 FirstWord := &FullStop Word
 FullStop := /\s*\.\s*/
 
+The grammar can contain comments using C-style (<code>/* ... */</code>) or C++ style (<code>//</code>):
+
+pre. SomeGrammar := SomeRule    // <-- That part is a grammar rule, this is a comment
+// This line is ignored as another comment
+/* NotARule := Blah    <-- This is part of a block comment and not a grammar rule
+ * The block comment ends on the next line with the star-slash
+ */
+SomeRule := 'abc'    // <-- That part is a grammar rule, this is a comment
+
 A grammar to match basic arithmetic expressions:
 
 pre. Expression := Sum
