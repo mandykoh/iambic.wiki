@@ -31,4 +31,4 @@ Semantic errors result in [`ParserCompiler.Compile`](http://naucera.github.com/i
 
 When [`Parser.Parse`](http://naucera.github.com/iambic/api/Naucera.Iambic/Parser%601.html) is invoked to parse some text, and the text cannot be matched against the grammar, a [`SyntaxException`](http://naucera.github.com/iambic/api/Naucera.Iambic/SyntaxException.html) is thrown containing the details of the error.
 
-See [[Error Handling]] for more information on handling syntax errors.
+See [[Syntax Error Handling]] for more information on handling syntax errors.
