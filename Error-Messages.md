@@ -4,7 +4,7 @@ When [`ParserCompiler.Compile`](http://naucera.github.com/iambic/api/Naucera.Iam
 
 Syntax errors result in [`ParserCompiler.Compile`](http://naucera.github.com/iambic/api/Naucera.Iambic/ParserCompiler.html) throwing a [`SyntaxException`](http://naucera.github.com/iambic/api/Naucera.Iambic/SyntaxException.html) indicating the error. For details on the grammar syntax to resolve such errors, see [[Specifying Grammars]].
 
-The following grammar would cause a `SyntaxException` when compiled (due to the missing terminating quote `'`):
+The following grammar would cause a [`SyntaxException`](http://naucera.github.com/iambic/api/Naucera.Iambic/SyntaxException.html) when compiled (due to the missing terminating quote `'`):
 
     A := 'hello
 
