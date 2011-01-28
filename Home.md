@@ -1,4 +1,4 @@
-# Welcome to Iambic!
+# Welcome to iambic!
 
 ## Quick links
 
