@@ -65,6 +65,13 @@ Expressions in a sequence are matched one after another:
 
 pre. QuickFox := 'Quick' 'Brown' 'Fox'    // Matches "QuickBrownFox"
 
+Rules can reference other rules to be matched:
+
+pre. QuickFox := Quick Brown Fox    // Matches "QuickBrownishFox"
+Quick := 'Quick'
+Brown := 'Brownish'
+Fox := 'Fox'
+
 Quantifiers can be used to match an expression optionally (<code>?</code>), to match it any number of times (<code>*</code>), and to match it one or more times (<code>+</code>):
 
 pre. Number := '-'? /[0-9]+/    // Matches any digits preceded by an optional negative sign, eg. "123" or "-8"
