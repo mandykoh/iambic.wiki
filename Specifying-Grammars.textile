@@ -84,7 +84,7 @@ pre. Vegetable := 'Pea' || 'Peanut'    // Can never match "Peanut", because "Pea
 
 The existential match predicates ("is match" <code>&</code> and "not match" <code>!</code>) match an expression without consuming any input:
 
-pre. LastWord := /[a-z]+/ &'.'         // Matches "apple" as long as it is followed by a "."
+pre. LastWord := /[a-z]+/ &'.'           // Matches "apple" as long as it is followed by a "."
 PenultimateWord := /[a-z]+/ !'.'    // Matches "apple" as long as it is NOT followed by "."
 
 In both cases, the expression the operator is applied to does not get consumed as input:
