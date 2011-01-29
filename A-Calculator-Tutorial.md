@@ -48,7 +48,7 @@ It's easy to feed this into the `ParserCompiler` to get our parser:
     Parser<Token> parser = ParserCompiler.Compile(grammar);
 
 At this point, our parser can parse arithmetic expressions such as `2*(3+5-1)` and produce a parse tree like the following:
-![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-1.png)
+![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-example-1.png)
 
 <br/>
 ### Evaluation the expression
@@ -136,7 +136,7 @@ Of course, we need to attach our tagging methods to the parser, so the parser co
         .Tagging("Value", with: EvaluateValue);
 
 Now, when our parser parses the input string `2*(3+5-1)`, we get the same parse tree as before but with the tokens tagged:
-![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-2.png)
+![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-example-2.png)
 
 Notice that every token is tagged with a value equivalent to performing the calculations for that token and its children.
 
