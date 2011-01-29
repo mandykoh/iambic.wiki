@@ -143,6 +143,27 @@ Notice that every token is tagged with a value equivalent to performing the calc
 <br/>
 ### Returning the final result
 
+Following our approach above, we now know that the tag value of the final root token is a `double` representing the overall result of the calculation. Rather than having `Parser.Parse` return a `Token`, it would be more convenient to return this result instead.
+
+We do this by registering a result conversion with the parser's `ConvertResultUsing` method:
+
+    ConvertingResultUsing(token => token.Tag as double)
+
+The parser construction code now looks like this:
+
+    Parser<double> parser = ParserCompiler.Compiler(grammar)
+        .Tagging("Expression", with: EvaluateExpression)
+        .Tagging("Sum", with: EvaluateSum)
+        .Tagging("Product", with: EvaluateProduct)
+        .Tagging("Value", with: EvaluateValue)
+        .ConvertingResultUsing(token => token.Tag as double);
+
+The type of the parser has become `Parser<double>` from the original `Parser<Token>` to reflect our converted type, and we can now use our parse to calculate the value of any parseable expression:
+
+    parser.Parse("3+5")        // Returns 8
+    parser.Parse("4-2*2")      // Returns 0
+    parser.Parse("3/(1+1)")    // Returns 1.5
+
 <br/>
 ### Conclusion
 
