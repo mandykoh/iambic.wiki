@@ -32,6 +32,8 @@ Our complete grammar is thus:
     Product := Value (('*' || '/') Value)*
     Value := /[0-9]+/ || '(' Expression ')'
 
+Note that the structure of the grammar means that multiplication/division and addition/subtraction operations will be correctly related together (so that multiplication is evaluated before addition, for example). Rather than using operator precedence tables, Iambic uses nested levels of grammar rules such as this to represent this sort of precedence (or "binding").
+
 <br/>
 ### Compiling the parser
 
@@ -45,12 +47,11 @@ It's easy to feed this into the `ParserCompiler` to get our parser:
      
      Parser<Token> parser = ParserCompiler.Compiler(grammar);
 
+At this point, our parser can parse arithmetic expressions such as `2*(3+5-1)` and produce a parse tree like the following:
+![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-1.png)
 
 <br/>
 ### Evaluation the expression
-
-At this point, our parser can parse arithmetic expressions such as `2*(3+5-1)` and produce a parse tree like the following:
-![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-1.png)
 
 We're going to take a bottom-up approach to evaluating the expressions, by using the parser's convenient token tagging mechanism. For each parse rule, we'll tag the token with the result of evaluating the rule using its children.
 
