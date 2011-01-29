@@ -45,7 +45,7 @@ It's easy to feed this into the `ParserCompiler` to get our parser:
           Product := Value (('*' || '/') Value)*
           Value := /[0-9]+/ || '(' Expression ')'";
      
-    Parser<Token> parser = ParserCompiler.Compiler(grammar);
+    Parser<Token> parser = ParserCompiler.Compile(grammar);
 
 At this point, our parser can parse arithmetic expressions such as `2*(3+5-1)` and produce a parse tree like the following:
 ![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-1.png)
@@ -68,7 +68,7 @@ We have a decision to make regarding the numeric type to use for the calculation
 
 Let's start with writing a method for tagging Sums:
 
-    object EvaluateSum(Token token, ParseContext context)
+    static object EvaluateSum(Token token, ParseContext context)
     {
         var total = (double)token[0].Tag;
     
@@ -88,7 +88,7 @@ This method begins by retrieving the tag value of the first child (the first "Pr
 
 The tagging method for Product is quite similar:
 
-    object EvaluateProduct(Token token, ParseContext context)
+    static object EvaluateProduct(Token token, ParseContext context)
     {
         var total = (double)token[0].Tag;
     
@@ -108,7 +108,7 @@ Notice that it's very close to the `EvaluateSum` method except that we're checki
 
 Next, we'll write our method for tagging Values:
 
-    object EvaluateValue(Token token, ParseContext context)
+    static object EvaluateValue(Token token, ParseContext context)
     {
         if (token.ChildCount == 1)
             return double.Parse(context.MatchedText(token[0]));
@@ -120,7 +120,7 @@ We know from the grammar that a "Value" token may have either a single child (in
 
 Finally, our tagging method for Expressions is simple:
 
-    object EvaluateExpression(Token token, ParseContext context)
+    static object EvaluateExpression(Token token, ParseContext context)
     {
         return token[0].Tag;
     }
@@ -129,7 +129,7 @@ Since an "Expression" will only have one child which is a "Sum", we just take it
 
 Of course, we need to attach our tagging methods to the parser, so the parser compilation line changes to:
 
-    Parser<Token> parser = ParserCompiler.Compiler(grammar)
+    Parser<Token> parser = ParserCompiler.Compile(grammar)
         .Tagging("Expression", with: EvaluateExpression)
         .Tagging("Sum", with: EvaluateSum)
         .Tagging("Product", with: EvaluateProduct)
@@ -147,16 +147,16 @@ Following our approach above, we now know that the tag value of the final root t
 
 We do this by registering a result conversion with the parser's `ConvertResultUsing` method:
 
-    ConvertingResultUsing(token => token.Tag as double)
+    ConvertingResultUsing(token => (double)token.Tag)
 
 The parser construction code now looks like this:
 
-    Parser<double> parser = ParserCompiler.Compiler(grammar)
+    Parser<double> parser = ParserCompiler.Compile(grammar)
         .Tagging("Expression", with: EvaluateExpression)
         .Tagging("Sum", with: EvaluateSum)
         .Tagging("Product", with: EvaluateProduct)
         .Tagging("Value", with: EvaluateValue)
-        .ConvertingResultUsing(token => token.Tag as double);
+        .ConvertingResultUsing(token => (double)token.Tag);
 
 The type of the parser has become `Parser<double>` from the original `Parser<Token>` to reflect our converted type, and we can now use our parse to calculate the value of any parseable expression:
 
@@ -169,7 +169,75 @@ The type of the parser has become `Parser<double>` from the original `Parser<Tok
 
 The final code listing is as follows:
 
+    using Naucera.Iambic;
     
+    public class Calculator
+    {
+        static object EvaluateSum(Token token, ParseContext context)
+        {
+            var total = (double)token[0].Tag;
+        
+            for (var i = 1; i < token.ChildCount; i += 2) {
+                var nextValue = (double)token[i + 1].Tag;
+    
+                if (context.MatchedText(token[i]) == "+")
+                    total += nextValue;
+                else
+                    total -= nextValue;
+            }
+        
+            return total;
+        }
+        
+        static object EvaluateProduct(Token token, ParseContext context)
+        {
+            var total = (double)token[0].Tag;
+        
+            for (var i = 1; i < token.ChildCount; i += 2) {
+                var nextValue = (double)token[i + 1].Tag;
+    
+                if (context.MatchedText(token[i]) == "*")
+                    total *= nextValue;
+                else
+                    total /= nextValue;
+            }
+        
+            return total;
+        }
+        
+        static object EvaluateValue(Token token, ParseContext context)
+        {
+            if (token.ChildCount == 1)
+                return double.Parse(context.MatchedText(token[0]));
+        
+            return token[1].Tag;
+        }
+        
+        static object EvaluateExpression(Token token, ParseContext context)
+        {
+            return token[0].Tag;
+        }
+        
+        public static void Main(string[] args)
+        {
+    	    var grammar =
+                @"Expression := Sum
+                  Sum := Product (('+' || '-') Product)*
+                  Product := Value (('*' || '/') Value)*
+                  Value := /[0-9]+/ || '(' Expression ')'";
+        
+            var parser = ParserCompiler.Compile(grammar)
+                .Tagging("Expression", with: EvaluateExpression)
+                .Tagging("Sum", with: EvaluateSum)
+                .Tagging("Product", with: EvaluateProduct)
+                .Tagging("Value", with: EvaluateValue)
+                .ConvertingResultUsing(token => (double)token.Tag);
+        
+            System.Console.WriteLine(parser.Parse("3+5"));
+            System.Console.WriteLine(parser.Parse("4-2*2"));
+            System.Console.WriteLine(parser.Parse("3/(1+1)"));
+        }
+    }
 
 There are many refinements we could make to our parser. For one thing, our grammar is pretty strict and doesn't allow any whitespace - it may be nice to modify the grammar to introduce ignorable whitespace so that we can write expressions like `2 * (5 - 3)` instead of `2*(5-3)`. Also, our grammar doesn't support negative numbers or decimals - numbers are only recognised as such when they are a string of digits.
 
