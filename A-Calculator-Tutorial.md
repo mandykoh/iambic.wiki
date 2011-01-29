@@ -45,7 +45,7 @@ It's easy to feed this into the `ParserCompiler` to get our parser:
           Product := Value (('*' || '/') Value)*
           Value := /[0-9]+/ || '(' Expression ')'";
      
-     Parser<Token> parser = ParserCompiler.Compiler(grammar);
+    Parser<Token> parser = ParserCompiler.Compiler(grammar);
 
 At this point, our parser can parse arithmetic expressions such as `2*(3+5-1)` and produce a parse tree like the following:
 ![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-1.png)
@@ -68,7 +68,7 @@ We have a decision to make regarding the numeric type to use for the calculation
 
 Let's start with writing a method for tagging Sums:
 
-    double EvaluateSum(Token token, ParseContext context)
+    object EvaluateSum(Token token, ParseContext context)
     {
         var total = (double)token[0].Tag;
     
@@ -88,7 +88,7 @@ This method begins by retrieving the tag value of the first child (the first "Pr
 
 The tagging method for Product is quite similar:
 
-    double EvaluateProduct(Token token, ParseContext context)
+    object EvaluateProduct(Token token, ParseContext context)
     {
         var total = (double)token[0].Tag;
     
@@ -108,14 +108,52 @@ Notice that it's very close to the `EvaluateSum` method except that we're checki
 
 Next, we'll write our method for tagging Values:
 
-    double EvaluateValue(Token token, ParseContext context)
+    object EvaluateValue(Token token, ParseContext context)
     {
-        var total = (double)token[0].Tag;
-    
         if (token.ChildCount == 1)
             return double.Parse(context.MatchedText(token[0]));
     
-        return (double)token[1].Tag;
+        return token[1].Tag;
     }
 
 We know from the grammar that a "Value" token may have either a single child (in which case it is a number), or three children (in which case it is a bracketed "Expression"). This method checks the number of children and uses `double.Parse` to convert the numeric value to a `double`, or simply returns the tag value from the nested "Expression" as appropriate.
+
+Finally, our tagging method for Expressions is simple:
+
+    object EvaluateExpression(Token token, ParseContext context)
+    {
+        return token[0].Tag;
+    }
+
+Since an "Expression" will only have one child which is a "Sum", we just take its tag value and return it.
+
+Of course, we need to attach our tagging methods to the parser, so the parser compilation line changes to:
+
+    Parser<Token> parser = ParserCompiler.Compiler(grammar)
+        .Tagging("Expression", with: EvaluateExpression)
+        .Tagging("Sum", with: EvaluateSum)
+        .Tagging("Product", with: EvaluateProduct)
+        .Tagging("Value", with: EvaluateValue);
+
+Now, when our parser parses the input string `2*(3+5-1)`, we get the same parse tree as before but with the tokens tagged:
+![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-2.png)
+
+Notice that every token is tagged with a value equivalent to performing the calculations for that token and its children.
+
+<br/>
+### Returning the final result
+
+<br/>
+### Conclusion
+
+The final code listing is as follows:
+
+    
+
+There are many refinements we could make to our parser. For one thing, our grammar is pretty strict and doesn't allow any whitespace - it may be nice to modify the grammar to introduce ignorable whitespace so that we can write expressions like `2 * (5 - 3)` instead of `2*(5-3)`. Also, our grammar doesn't support negative numbers or decimals - numbers are only recognised as such when they are a string of digits.
+
+These enhancements are left as an exercise to the reader.
+
+There are also alternative ways to structure a grammar for evaluating mathematical expressions like this. We might choose to express addition/subtraction/multiplication/division strictly as binary infix operations (operations which have two operands, one on either side of an operator), for example, so that an expression like `1+2+3` is parsed as a nested structure rather than a flat series of additions. This has the benefit of simplifying our tagging methods because they would only need to deal with two operands at a time for any given operator. (In fact, compilers for stack-based languages tend to work this way when handling mathematical expressions as it corresponds straightforwardly with the stack push/pop operations.)
+
+There is much more which can be said on designing grammars and parsers which is beyond the scope of this tutorial, but hopefully this has provided some insight into how to incorporate Iambic to perform something non-trivial.
