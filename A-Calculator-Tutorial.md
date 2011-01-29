@@ -63,3 +63,59 @@ The general approach is:
 1. Values will either be tagged with a number representing their integer (if they represent an integer), or the tag value of their Expression (if they represent a bracketed Expression).
 
 In this way, we'd expect that the root "Expression" (represented by the token returned by `Parser.Parse` for our grammar) will be tagged with the overall result of the calculation.
+
+We have a decision to make regarding the numeric type to use for the calculations. Even though the grammar only deals with integers, we're free to choose any underlying type to actually perform the calculation. The choice should be made based on what sort of calculation we're expecting our parser to perform (eg. `double` might be appropriate for general calculations, or perhaps `BigInteger` if you're working with very large numbers). In this case, we'll choose `double`s for the underlying calculations.
+
+Let's start with writing a method for tagging Sums:
+
+    double EvaluateSum(Token token, ParseContext context)
+    {
+        var total = (double)token[0].Tag;
+    
+        for (var i = 1; i < token.ChildCount; i += 2) {
+            var nextValue = (double)token[i + 1].Tag;
+
+            if (context.MatchedText(token[i]) == "+")
+                total += nextValue;
+            else
+                total -= nextValue;
+        }
+    
+        return total;
+    }
+
+This method begins by retrieving the tag value of the first child (the first "Product"), then checking each operator-operand pair after that and either adding the value to a running total if the operator is a "+", or assuming that the operator is a "-" and subtracting the value from the total instead. The total is then returned as the tag value (which we'll attach to the "Sum" rule later).
+
+The tagging method for Product is quite similar:
+
+    double EvaluateProduct(Token token, ParseContext context)
+    {
+        var total = (double)token[0].Tag;
+    
+        for (var i = 1; i < token.ChildCount; i += 2) {
+            var nextValue = (double)token[i + 1].Tag;
+
+            if (context.MatchedText(token[i]) == "*")
+                total *= nextValue;
+            else
+                total /= nextValue;
+        }
+    
+        return total;
+    }
+
+Notice that it's very close to the `EvaluateSum` method except that we're checking for a multiplication "*" operator and multiplying/dividing instead of adding/subtracting.
+
+Next, we'll write our method for tagging Values:
+
+    double EvaluateValue(Token token, ParseContext context)
+    {
+        var total = (double)token[0].Tag;
+    
+        if (token.ChildCount == 1)
+            return double.Parse(context.MatchedText(token[0]));
+    
+        return (double)token[1].Tag;
+    }
+
+We know from the grammar that a "Value" token may have either a single child (in which case it is a number), or three children (in which case it is a bracketed "Expression"). This method checks the number of children and uses `double.Parse` to convert the numeric value to a `double`, or simply returns the tag value from the nested "Expression" as appropriate.
