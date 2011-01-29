@@ -45,3 +45,20 @@ It's easy to feed this into the `ParserCompiler` to get our parser:
      
      Parser<Token> parser = ParserCompiler.Compiler(grammar);
 
+
+<br/>
+### Evaluation the expression
+
+At this point, our parser can parse arithmetic expressions such as `2*(3+5-1)` and produce a parse tree like the following:
+![Example calculation parse tree](http://naucera.github.com/iambic/images/wiki/calculator-tutorial-1.png)
+
+We're going to take a bottom-up approach to evaluating the expressions, by using the parser's convenient token tagging mechanism. For each parse rule, we'll tag the token with the result of evaluating the rule using its children.
+
+The general approach is:
+
+1. Expressions will be tagged with the tag value of their Sum.
+1. Sums will be tagged with the result of adding/subtracting all the tag values of their Products.
+1. Products will be tagged with the result of multiplying/dividing all the tag values of their Values.
+1. Values will either be tagged with a number representing their integer (if they represent an integer), or the tag value of their Expression (if they represent a bracketed Expression).
+
+In this way, we'd expect that the root "Expression" (represented by the token returned by `Parser.Parse` for our grammar) will be tagged with the overall result of the calculation.
