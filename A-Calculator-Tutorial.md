@@ -158,7 +158,7 @@ The parser construction code now looks like this:
         .Tagging("Value", with: EvaluateValue)
         .ConvertingResultUsing(token => (double)token.Tag);
 
-The type of the parser has become `Parser<double>` from the original `Parser<Token>` to reflect our converted type, and we can now use our parse to calculate the value of any parseable expression:
+The type of the parser has become `Parser<double>` from the original `Parser<Token>` to reflect our converted type, and we can now use our parser to calculate the value of any parseable expression:
 
     parser.Parse("3+5")        // Returns 8
     parser.Parse("4-2*2")      // Returns 0
